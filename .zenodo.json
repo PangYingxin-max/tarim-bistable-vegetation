@@ -1,12 +1,26 @@
 {
-  "title": "Bistable vegetation-water model of the lower Tarim River",
-  "description": "Two-state vegetation-water model with an Allee threshold depending on water stress and effective water supply, the MODIS-derived corridor tables for the lower Tarim River (2000-2023), and the scripts that reproduce every number and figure in the manuscript.",
+  "title": "Closed-form bistability thresholds in a planar vegetation-water model",
+  "description": "Closed-form thresholds, transcritical bifurcations, a Dulac exclusion of periodic orbits and a continuation-free algorithm for a planar vegetation-water model, together with the lower Tarim River data, LaTeX sources, figures and analysis code.",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
   "creators": [
-    {"name": "Pang, Yingxin", "affiliation": "North China University of Water Resources and Electric Power"},
-    {"name": "Shen, Jianwei", "affiliation": "North China University of Water Resources and Electric Power"}
+    {
+      "name": "Pang, Yingxin",
+      "affiliation": "North China University of Water Resources and Electric Power"
+    },
+    {
+      "name": "Shen, Jianwei",
+      "affiliation": "North China University of Water Resources and Electric Power"
+    }
   ],
-  "keywords": ["bistability", "hysteresis", "saddle-node bifurcation", "Allee threshold", "Populus euphratica", "Tarim River", "ecological modelling"]
+  "keywords": [
+    "bistability",
+    "transcritical bifurcation",
+    "Allee threshold",
+    "Dulac criterion",
+    "sensitivity analysis",
+    "vegetation-water model",
+    "Tarim River"
+  ]
 }

@@ -1,0 +1,395 @@
+\documentclass[preprint,review,12pt,3p]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{float}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{equation}{0}
+\usepackage{multirow}
+\usepackage{chngcntr}
+\counterwithout{equation}{section}
+\renewcommand{\thetable}{S\arabic{table}}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{float} 
+\usepackage{graphicx}
+\usepackage{threeparttable}
+\begin{document}
+
+\begin{frontmatter}
+	\title{Supplementary Material for: Closed-form bistability thresholds in a planar vegetation--water model}
+\end{frontmatter}
+\noindent \textbf{Supplementary Information for:}\\\noindent Closed-form bistability thresholds in a planar vegetation--water model.
+
+\noindent \textbf{Note on model scope:} This Supplementary Material documents the data, the parameter values and the numerical protocol underlying the model of the main text. The observational series of Table~S1 are derived from the MODIS record of the lower Tarim River corridor for 2000--2023 (MOD13Q1 NDVI at 250~m and MOD11A2 land surface temperature at 1~km, growing season April--October) and from the annual ecological water-transfer volumes compiled from the Tarim River Basin Authority's official conveyance announcements and annual disclosures; the processing steps are documented in Appendix~C and the Earth Engine script is archived with the data. The parameter values of Table~S2 were chosen to be consistent with the observed ranges of the corridor-scaled cover index and water stress, with the observed mean value of the water-stress index, and with the two thresholds discussed in the main text; they were not obtained by fitting the 2000--2023 trajectory. The thresholds reported in the main text are therefore the thresholds implied by the stated parameterization, not estimates of the true thresholds of the lower Tarim River. The two questions that this raises -- whether the model is bistable at all, and whether the record determines where the thresholds lie -- are separated in Appendix~D: bistability is a property of the equations and survives a wide range of parameters, whereas its position is controlled by one parameter that the record does not constrain.
+
+\noindent \textbf{Reproducibility note:} Appendix~B gives the numerical protocol used to trace the equilibrium curve and to locate the two transcritical bifurcations. For the baseline parameters of Table~S2 the numerical continuation returns $R_{\mathrm{deg}} = 36.0$ and $R_{\mathrm{rec}} = 55.0$~mm~yr$^{-1}$, in agreement with the closed-form expressions of the main text to within 0.1~mm~yr$^{-1}$.
+\section*{Supplementary Material}
+
+\subsection*{Figure S1: Study Area Location and Sampling Design}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.68\textwidth]{Figure_S1.pdf}
+	\caption{Study area in the lower Tarim River basin. (a) Location of the study area in China, with Xinjiang and the Tarim Basin highlighted. (b) The Tarim River basin showing the main channel, tributaries, the Taklamakan Desert, and the lower Tarim River study area. (c) The lower reach, showing the river corridor, the \textit{Populus euphratica} patches and representative sampling sites (red, S1--S6). (d) Schematic cross-river transect illustrating the sampling design. The panels are schematic and are not drawn to scale.}
+	\label{fig:s1_study_area}
+\end{figure}
+
+\noindent \textbf{Description:} The study area is located in the lower reaches of the Tarim River, Xinjiang, China (approximately 39°--41°N, 87°--90°E). The sample analysed in the main text is a random point sample of the mapped corridor and of the surrounding region, and not the transect design drawn in panel~(c): Figure~S1 is a schematic assembled from the mapped river course and land-cover classes rather than a georeferenced map, and the sites drawn in panel~(c) are illustrative. The corridor itself is a data product, defined in Appendix~C.1 as the 1~km buffer of the mapped channel centreline.
+
+\vspace{0.5cm}
+
+\subsection*{Observed series and effective water input (2000--2023)}
+
+\begin{table}[H]
+	\centering
+	\caption{Annual growing-season state of the lower Tarim River corridor and the effective water input used in the main text}
+	\label{tab:s1}
+	\begin{adjustbox}{max width=\textwidth}
+	\begin{tabular}{ccccccc}
+		\toprule
+		\textbf{Year} & \textbf{Transfer $W$} & \textbf{Effective input $R$} & \textbf{NDVI} & \textbf{Cover index $P$} & \textbf{LST (°C)} & \textbf{TVDI $T$} \\
+		 & (10$^{8}$~m$^{3}$) & (mm\,yr$^{-1}$) & (--) & (--) & & (--) \\
+		\midrule
+		2000 & 1.02 & 33.10 & 0.076 & 0.129 & 40.58 & 0.901 \\
+		2001 & 2.53 & 40.65 & 0.073 & 0.113 & 39.60 & 0.885 \\
+		2002 & 3.21 & 44.05 & 0.082 & 0.165 & 38.74 & 0.870 \\
+		2003 & 3.45 & 45.25 & 0.083 & 0.169 & 38.59 & 0.858 \\
+		2004 & 3.82 & 47.10 & 0.096 & 0.240 & 39.23 & 0.893 \\
+		2005 & 4.15 & 48.75 & 0.098 & 0.253 & 41.46 & 0.955 \\
+		2006 & 4.23 & 49.15 & 0.095 & 0.239 & 40.70 & 0.892 \\
+		2007 & 4.36 & 49.80 & 0.101 & 0.269 & 40.23 & 0.900 \\
+		2008 & 4.52 & 50.60 & 0.099 & 0.262 & 41.56 & 0.919 \\
+		2009 & 4.78 & 51.90 & 0.094 & 0.233 & 41.32 & 0.929 \\
+		2010 & 5.03 & 53.15 & 0.088 & 0.196 & 40.62 & 0.947 \\
+		2011 & 5.21 & 54.05 & 0.095 & 0.239 & 40.93 & 0.894 \\
+		2012 & 5.47 & 55.35 & 0.102 & 0.274 & 39.09 & 0.866 \\
+		2013 & 5.86 & 57.30 & 0.112 & 0.335 & 41.24 & 0.882 \\
+		2014 & 6.12 & 58.60 & 0.107 & 0.306 & 40.73 & 0.885 \\
+		2015 & 6.35 & 59.75 & 0.108 & 0.314 & 40.24 & 0.868 \\
+		2016 & 6.58 & 60.90 & 0.103 & 0.281 & 39.59 & 0.892 \\
+		2017 & 6.82 & 62.10 & 0.105 & 0.296 & 39.42 & 0.844 \\
+		2018 & 7.05 & 63.25 & 0.107 & 0.303 & 39.61 & 0.876 \\
+		2019 & 7.28 & 64.40 & 0.115 & 0.350 & 40.36 & 0.892 \\
+		2020 & 8.52 & 70.60 & 0.118 & 0.366 & 39.53 & 0.909 \\
+		2021 & 7.35 & 64.75 & 0.124 & 0.399 & 41.02 & 0.892 \\
+		2022 & 7.18 & 63.90 & 0.111 & 0.330 & 40.04 & 0.873 \\
+		2023 & 7.42 & 65.10 & 0.114 & 0.345 & 38.90 & 0.908 \\
+		\bottomrule
+	\end{tabular}
+	\end{adjustbox}
+\end{table}
+Table~\ref{tab:s1} summarises the annual growing-season state of the lower Tarim River corridor and the effective water input used in the main text. The annual ecological water transfer \(W\) was compiled from the Tarim River Basin Authority's official conveyance announcements and annual disclosures; its sum over 2000--2023 is \(128.31\times10^8\)~m\(^3\). Note that the officially reported cumulative delivery through 2025 is \(107\times10^8\)~m\(^3\) in 26 campaigns, which is a different quantity: it includes the 2024 and 2025 campaigns and counts water delivered after channel losses, whereas the series here lists the allocation for each year, with the 2021--2023 entries being provisional. The effective water input \(R\) is computed from Eq.~(20) of the main text with \(R_0 = 28\)~mm~yr\(^{-1}\) and \(\kappa = 5\)~mm per \(10^8\)~m\(^3\); it is an effective-input normalization, not a conversion of transferred volume into basin-wide rainfall. 
+
+The vegetation and climate indices are defined as follows: NDVI is the growing-season (April--October) mean of MOD13Q1 over the fixed corridor; \(P\) is the corridor-scaled cover index obtained with Eq.~(19) and the endmembers of Appendix~C.1; LST is the growing-season mean of MOD11A2 in degrees Celsius; and TVDI is the temperature--vegetation dryness index of the corridor computed with the pooled dry and wet edges of Appendix~C.2. Over the 2000--2023 record, the linear trend of NDVI is positive (\(+1.7\times10^{-3}\)~yr\(^{-1}\), \(R^2=0.80\), \(p<0.001\)), whereas the trends of LST and TVDI are not significant (\(p=0.88\) and \(p=0.49\)).
+\subsection*{Model parameter values and their basis}
+
+\begin{table}[tbp]
+	\centering
+	\caption{Parameter values for the model of Eqs.~(1)--(2) in the main text, with the basis for each value}
+	\label{tab:s2}
+	\small
+	\begin{tabular}{p{2.3cm}p{1.55cm}p{1.35cm}>{\raggedright\arraybackslash}p{7.2cm}}
+		\toprule
+		\textbf{Parameter} & \textbf{Unit} & \textbf{Value} & \textbf{Basis} \\
+		\midrule
+		$\rho$ & yr$^{-1}$ & 0.80 & Intrinsic cover response rate; sets the time scale only and does not enter either threshold \\
+		$K$ & -- & 0.41 & Saturation of the corridor-scaled cover index; the smallest value consistent with the observed maximum, $P = 0.399$ (2021) \\
+		$A_0$ & -- & $-1.637$ & Allee threshold at zero stress and zero water supply \\
+		$A_1$ & -- & 3.00 & Increase of the Allee threshold with water stress \\
+		$A_2$ & mm$^{-1}$~yr & 0.0189 & Decrease of the Allee threshold with the effective water supply; with $K$ and $A_1$ it fixes the width of the bistable window, $\Delta R = [K-A_1(T_K-T_0)]/A_2 = 19$~mm~yr$^{-1}$ \\
+		$\sigma_0$ & yr$^{-1}$ & 0.714 & Baseline stress generation; the modelled stress of the degraded state, $T_0=\sigma_0/\mu=0.893$, matches the observed mean TVDI of 0.893 to within 0.001 \\
+		$a$ & yr$^{-1}$ & 1.00 & Scale of vegetation-mediated stress relief; reference scale of the model \\
+		$\gamma$ & -- & 0.50 & Non-linearity of the stress relief \\
+		$\eta$ & yr$^{-1}$ & 0.72 & Water consumption of the stand; set close to $a/(1+\gamma T)$ so that the modelled stress is as trendless as the observed TVDI \\
+		$\mu$ & yr$^{-1}$ & 0.80 & Stress dissipation rate \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+Table~\ref{tab:s2} lists the parameter values for the model of Eqs.~(1)--(2) in the main text, along with the basis for each value. It should be noted that the thresholds follow from Eqs.~(9)--(10) of the main text and are not independent parameters. Specifically, \(A_0\), \(A_1\) and \(A_2\) were fixed by requiring \(R_{\mathrm{rec}} = 55\)~mm~yr\(^{-1}\), the input at which the greening of the lower reach accelerated, and \(R_{\mathrm{deg}} = 36\)~mm~yr\(^{-1}\), which lies between the 2000 input of 33.1 and the 2001 input of 40.7.
+\vspace{0.5cm}
+
+\subsection*{Appendix A: Phenomenological Spatial Simulation}
+
+
+
+The spatial simulation reported in this appendix uses a separate, phenomenological amplitude equation, the complex Swift--Hohenberg (CSH) equation
+\begin{equation*}
+	\frac{\partial A}{\partial \tau} = \mu A - (1 + i c_1)\left(\nabla_X^2 + k_0^2\right)^2 A - (1 + i c_3)|A|^2 A .
+\end{equation*}
+which is the finite-wavenumber form of the Complex Ginzburg--Landau equation: near onset its envelope obeys the CGLE with the same coefficients. The plain CGLE, $\partial_\tau A = \sigma A + (1 + i c_1)\nabla_X^2 A - (1 + i c_3)|A|^2 A$, has its maximum linear growth rate at $k = 0$. It therefore selects no wavelength, and the structures it produces coarsen indefinitely, so that the pattern seen after a finite time is a property of the grid and of the initial condition rather than of the equation. The fourth-order term of the equation above restores a preferred wavenumber $k_0$, which is what makes the pattern wavelength well defined and measurable. That equation is not derived from the vegetation--water model of Eqs.~(1)--(2); it illustrates generic pattern-formation mechanisms that may operate in arid ecosystems (von Hardenberg et al., 2001; Klausmeier, 1999).
+
+\emph{Parameters and numerical protocol.} The coefficients are $c_1 = 0.16$, $c_3 = -0.67$ and $\mu = 0.5$, with $\lambda_0 = 2\pi/k_0 = 5$ ($k_0^2 = 1.579 > \sqrt{\mu} = 0.707$, so that $k = 0$ is linearly stable and the unstable band is $0.93 \le k \le 1.51$). The two-dimensional run uses a $256\times256$ grid on a $100\times100$ domain (twenty wavelengths), periodic boundaries, and $\Delta t = 0.05$ up to $t = 200$; the one-dimensional run uses 256 points on the same domain up to $t = 100$. The initial condition is a random field of amplitude 0.05 with a fixed seed (20261018). Integration is a Strang split: the nonlinear term is solved exactly, $A(t+\Delta t) = A(t)\exp[-(1+ic_3)|A(t)|^2\Delta t]$, and the linear term is applied exactly in Fourier space, so that the linear part is unconditionally stable. The script \texttt{pattern\_csh\_v9.py}, archived with the Supplementary Data, reproduces both panels and writes the diagnostics quoted below.
+
+\emph{Diagnostics.} The radially averaged spectrum of the final two-dimensional field peaks at $k = 1.297$, that is $\lambda = 4.84$ against the imposed $\lambda_0 = 5$, a difference within one grid mode. The peak is unchanged between $t = 100$ and $t = 200$. The mean and standard deviation of $|A|$ are 0.65 and 0.11, the residual spread being concentrated on the walls that separate domains of different stripe orientation. The one-dimensional solution is a travelling wave of the same wavelength. Repeating the one-dimensional run with $c_1$ and $c_3$ each multiplied by 0.8, 1.0 and 1.2 (nine combinations) left the selected wavelength at $\lambda = 5.000$ in every case: the selected wavelength is set by $k_0$, not by the nonlinear coefficients, and the grid contains only discrete modes.
+
+\subsection*{Appendix B: Numerical Bifurcation Analysis Protocol}
+
+This appendix documents the numerical procedure applied to the model of the main text and the results it produced for the baseline parameters of Table~S2.
+
+\subsubsection*{B.1 Equilibrium Solving}
+
+Equilibria satisfy Eqs.~(1)--(2) of the main text with $\mathrm{d}P/\mathrm{d}t=\mathrm{d}T/\mathrm{d}t=0$. Three families of solutions were traced separately over a grid of the effective water input $R \in [0, 80]$~mm~yr$^{-1}$ with a step of 0.1~mm~yr$^{-1}$:
+
+\begin{itemize}
+	\item the bare branch $P^{*} = 0$, with the stress obtained in closed form as $T_0 = \sigma_0/\mu$;
+	\item the saturated branch $P^{*} = K$, with the stress obtained by solving the scalar equation $\sigma_0 - aK/(1+\gamma T) + \eta K - \mu T = 0$ by bisection on $T \in (10^{-7}, 1.5)$;
+	\item the interior branch $P^{*} = A(T,R)$, obtained by scanning $T \in (0,1)$ and retaining the points at which the stress equation is satisfied to within $4\times10^{-3}$; duplicate solutions within $10^{-4}$ in both variables were merged.
+\end{itemize}
+
+Only roots with $P \in [0,1]$ were retained. The bisection and the scan tolerance are the only numerical approximations in the procedure; the branch endpoints, in contrast, are exact.
+
+\subsubsection*{B.2 Stability Classification}
+
+For each equilibrium point the Jacobian of the full two-state system was evaluated as
+\begin{equation*}
+	J =
+	\begin{bmatrix}
+		\rho\left[(P-A)(K-P) + P(K-P) - P(P-A)\right] & -\rho A_1 P (K-P) \\
+		-\dfrac{a}{1+\gamma T} + \eta & \dfrac{a\gamma P}{(1+\gamma T)^2} - \mu
+	\end{bmatrix},
+\end{equation*}
+with $A = A_0 + A_1 T - A_2 R$, and its eigenvalues were computed with \texttt{numpy.linalg.\allowbreak eigvals}. Equilibria with all eigenvalues having negative real parts were classified as stable; those with at least one positive real part as unstable; and those with one zero eigenvalue and the remaining eigenvalues negative, together with a non-vanishing slope along the branch, as transcritical bifurcation points.
+
+On the two boundary branches $J_{12}=0$, so the eigenvalues are available in closed form: $-\rho A(T,R)K$ and $-\mu$ at $P=0$, and $-\rho K(K-A(T,R))$ and $a\gamma K/(1+\gamma T)^2-\mu$ at $P=K$. The numerical classification reproduces the analytical conditions $A(T,R)>0$ and $A(T,R)<K$ exactly.
+
+\subsubsection*{B.3 Bifurcation Detection and Refinement}
+
+Transcritical bifurcations were located by scanning $R$ for sign changes of $\det(J)$ along the branch and refining by bisection to a tolerance of $10^{-6}$. For the baseline parameters this returns two points, at $R = 36.0$ and $R = 55.0$~mm~yr$^{-1}$. The same values are obtained analytically from Eqs.~(9)--(10) of the main text, with $T_0 = 0.893$ and $T_K = 0.909$:
+\begin{equation*}
+	R_{\mathrm{rec}} = \frac{A_0 + A_1 T_0}{A_2} = 55.0, \qquad
+	R_{\mathrm{deg}} = \frac{A_0 + A_1 T_K - K}{A_2} = 36.0 .
+\end{equation*}
+The numerical continuation and the closed-form expressions therefore agree to within 0.1~mm~yr$^{-1}$, and the width of the bistable window is $\Delta R = 19.0$~mm~yr$^{-1}$.
+
+\subsubsection*{B.4 Equilibrium Structure at the Baseline Parameters}
+
+Table~\ref{tab:s3} lists the equilibrium structure at selected water inputs. The table illustrates the three regimes: below $R_{\mathrm{deg}}$ only the degraded state is stable, above $R_{\mathrm{rec}}$ only the healthy state is stable, and between them both are stable and are separated by the unstable interior branch.
+
+\begin{table}[H]
+	\centering
+	\caption{Equilibrium states of the baseline model at selected effective water inputs. S denotes a stable equilibrium and U an unstable one.}
+	\label{tab:s3}
+	\begin{tabular}{cccl}
+		\toprule
+		$R$ (mm\,yr$^{-1}$) & $P^{*}$ & $T_0$ & Classification \\
+		\midrule
+		20.0 & 0.000 & 0.893 & S (degraded); healthy state unstable \\
+		30.0 & 0.000 & 0.893 & S (degraded); healthy state unstable \\
+		33.1 & 0.000 & 0.893 & S (degraded); healthy state unstable \\
+		36.0 & 0.000 & 0.893 & S (degraded); interior branch crosses $P=K$ \\
+		40.7 & 0.000 & 0.893 & S (degraded) \\
+		40.7 & 0.308 & 0.905 & U (saddle) \\
+		40.7 & 0.410 & 0.910 & S (healthy) \\
+		46.0 & 0.000 & 0.893 & S (degraded) \\
+		46.0 & 0.192 & 0.900 & U (saddle) \\
+		46.0 & 0.410 & 0.910 & S (healthy) \\
+		50.0 & 0.000 & 0.893 & S (degraded) \\
+		50.0 & 0.106 & 0.897 & U (saddle) \\
+		50.0 & 0.410 & 0.910 & S (healthy) \\
+		54.1 & 0.000 & 0.893 & S (degraded) \\
+		54.1 & 0.020 & 0.894 & U (saddle) \\
+		54.1 & 0.410 & 0.910 & S (healthy) \\
+		55.0 & 0.000 & 0.893 & U (bare); interior branch crosses $P=0$ \\
+		55.0 & 0.410 & 0.910 & S (healthy) \\
+		70.0 & 0.000 & 0.893 & U (bare) \\
+		70.0 & 0.410 & 0.910 & S (healthy) \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection*{B.5 Interpretation Note}
+
+The baseline parameter set is bistable, with two transcritical bifurcations and a bistable window 19~mm~yr$^{-1}$ wide. The position of the window is controlled by the Allee parameters and the supply efficiency, and its width by the saturated cover together with the supply efficiency; the intrinsic rate $\rho$ rescales the time axis only.
+
+\subsection*{Appendix C: Data Processing Formulas}
+
+\subsubsection*{C.1 Corridor Definition and NDVI to Corridor-Scaled Cover Index}
+
+The corridor is defined once for the whole record, independently of the year, as the 1~km buffer on each side of the mapped Tarim channel between the Daxihaizi Reservoir (87.3795$^\circ$E, 40.6474$^\circ$N) and Taitema Lake (88.3685$^\circ$E, 39.4709$^\circ$N). The centreline is digitised once from OpenStreetMap (\texttt{waterway=river}); it is 193~km long and the buffer covers about 390~km$^2$. The corridor so defined is fixed in time, and the annual state is the growing-season mean of NDVI over it at the native 250~m resolution. Riparian NDVI in this reach tracks groundwater depth, which the conveyance raises and holds (Hao and Li, 2014; Chen et al., 2015), and comparable floodplain reaches show the same control by surface water and climate (Fu and Burgher, 2015). The delineation was checked against the level of the corridor mean: the same buffer placed over bare desert returns NDVI $\approx 0.05$, whereas the corridor used here returns 0.076 in 2000 and 0.118 in 2020.
+
+Following Eq.~(19) of the main text, NDVI is converted to the dimensionless corridor-scaled cover index $P$ using
+\begin{equation*}
+	P = \frac{\text{NDVI} - 0.053}{0.177} \tag{S1}
+\end{equation*}
+where the endmembers $\text{NDVI}_{\text{min}} = 0.053$ and $\text{NDVI}_{\text{max}} = 0.230$ are the 5th and 98th percentiles of the pooled 2000--2023 distribution of corridor NDVI (72,000 samples), that is, the bare-soil and dense-canopy limits of this reach. Under this relation the observed series spans $P = 0.129$ (2000) to $P = 0.345$ (2023), with a maximum of $P = 0.399$ (2021).
+
+\subsubsection*{C.2 Temperature--Vegetation Dryness Index}
+
+The TVDI follows Sandholt et al.~(2002) and is computed from the MODIS land surface temperature product documented by Wan et al.~(2004),
+\begin{equation*}
+	T = \frac{\text{LST} - \text{LST}_{\text{wet}}(\text{NDVI})}{\text{LST}_{\text{dry}}(\text{NDVI}) - \text{LST}_{\text{wet}}(\text{NDVI})}, \tag{S2}
+\end{equation*}
+where $\text{LST}_{\text{dry}}$ and $\text{LST}_{\text{wet}}$ are the dry and wet edges of the NDVI--LST feature space. The slopes of the two edges were fitted once on the pooled 2000--2023 sample of 72,000 points spread over the surrounding region ($\text{LST}_{\text{dry}} = -1.160\,\text{NDVI} + i_{\text{dry}}$, $\text{LST}_{\text{wet}} = +4.034\,\text{NDVI} + i_{\text{wet}}$, with the region spanning NDVI 0.00--0.46); the intercepts were re-estimated for each year from the 5th and 95th percentiles of the residuals of that year's regional sample, so that the index measures where the corridor lies inside the feature space of its own year rather than the interannual weather anomaly. Fitting the edges year by year instead makes the index saturate at 1 in the hot years, because the interannual variation of land surface temperature exceeds the NDVI-driven part of the feature space.
+
+\subsubsection*{C.3 Water Transfer to Effective Water Input}
+
+\begin{equation*}
+	R = 28 + 5\,W \tag{S3}
+\end{equation*}
+where $R$ is the effective water input (mm~yr$^{-1}$) and $W$ is the annual ecological water-transfer volume expressed in $10^8$~m$^3$. The constant 28~mm~yr$^{-1}$ represents the growing-season effective precipitation; the coefficient 5~mm per $10^8$~m$^3$ is the assumed effective fraction of the conveyed volume entering the root-zone water balance (see the note to Table~S1). Groundwater level in the reach reacts to conveyance within weeks to a season and then relaxes slowly (Li et al., 2010), which is why $W$ enters an annual root-zone balance rather than an instantaneous one.
+
+\subsubsection*{C.4 Trend Estimation}
+
+Linear trends of the annual series were estimated by ordinary least squares on the year, with the standard error of the slope obtained from the residual variance; the $p$-values quoted in Table~S1 and in the main text are two-sided, with 22 degrees of freedom.
+
+\subsubsection*{C.5 Observable Form of the Two Thresholds}
+
+The effective water input $R$ of Eq.~(S3) is a normalization, not a measured rainfall, so the two thresholds of the main text are restated here in the two quantities that are observed directly: the annual delivered volume $W$, which the operating agency sets and audits, and the critical corridor NDVI, which the satellite record measures. The critical value $P^{\dagger}$ is the corridor-scaled cover index on the unstable interior branch of the equilibrium curve, that is, the separatrix of the two basins of attraction; it is converted to NDVI with Eq.~(S1). At $R_{\mathrm{deg}}$ the interior branch coalesces with the healthy branch, so $P^{\dagger}=K=0.410$ there, and at $R_{\mathrm{rec}}$ it coalesces with the bare branch, so $P^{\dagger}=0$. Outside the bistable window no interior branch exists: below $R_{\mathrm{deg}}$ only the degraded state is stable, and above $R_{\mathrm{rec}}$ the barrier has vanished altogether, so that any positive cover index recovers.
+
+\begin{table}[H]
+	\centering
+	\caption{The two thresholds in observable units. $W$ is the annual ecological water transfer, $R$ the effective water input of Eq.~(S3), $P^{\dagger}$ the corridor-scaled cover index of the unstable interior branch (the critical value) and NDVI$^{\dagger}$ the same quantity expressed as corridor NDVI through Eq.~(S1).}
+	\label{tab:obs}
+	\begin{tabular}{ccccc}
+		\toprule
+		$R$ (mm~yr$^{-1}$) & $W$ ($10^{8}$~m$^{3}$~yr$^{-1}$) & $P^{\dagger}$ & NDVI$^{\dagger}$ & Regime \\
+		\midrule
+		36.0 & 1.6 & 0.410 & 0.126 & degradation threshold \\
+		38.0 & 2.0 & 0.366 & 0.118 & bistable \\
+		40.0 & 2.4 & 0.322 & 0.110 & bistable \\
+		42.0 & 2.8 & 0.279 & 0.102 & bistable \\
+		45.0 & 3.4 & 0.214 & 0.091 & bistable \\
+		48.0 & 4.0 & 0.149 & 0.079 & bistable \\
+		50.0 & 4.4 & 0.106 & 0.072 & bistable \\
+		52.0 & 4.8 & 0.064 & 0.064 & bistable \\
+		55.0 & 5.4 & 0.000 & 0.053 & recovery threshold \\
+		\bottomrule
+	\end{tabular}
+	\caption*{Note: the rows are the same equilibrium solution as in Table~S3, only re-expressed; they are not an independent calibration. The present input, $R = 65.1$~mm~yr$^{-1}$, corresponds to $W = 7.4\times10^{8}$~m$^{3}$~yr$^{-1}$ and lies above $R_{\mathrm{rec}}$, where the barrier has disappeared. Read against the record, the observed corridor NDVI was 0.083 in 2003, below the critical 0.090 of that year, and 0.096 in 2004, above the critical 0.083; the crossing of the separatrix therefore falls between those two years.}
+\end{table}
+
+\subsection*{Appendix D: Identifiability of the Two Thresholds}
+
+Two questions that are easily conflated are separated here. \emph{Structural identifiability}: does the model possess a bistable window at all, and are the two transcritical points well defined functions of the parameters? \emph{Observational identifiability}: does the 2000--2023 record determine where those points lie? The first answer is yes, for every parameter set in a wide neighbourhood of Table~S2. The second answer is no, and the reason is specific: the position of the window is set by one parameter, the water-use efficiency $A_2$, that a monotone greening record does not constrain.
+
+\subsubsection*{D.1 Closed-form location of the two thresholds}
+
+With $A(T,R)=A_0+A_1T-A_2R$, the two transcritical points are the water inputs at which the Allee threshold crosses the two boundary branches of the vegetation equation, $P=0$ and $P=K$:
+\begin{equation*}
+	A(T_0,R)=0 \;\Rightarrow\; R_{\mathrm{rec}}=\frac{A_0+A_1T_0}{A_2},\qquad T_0=\frac{\sigma_0}{\mu},
+\end{equation*}
+\begin{equation*}
+	A(T_K,R)=K \;\Rightarrow\; R_{\mathrm{deg}}=\frac{A_0+A_1T_K-K}{A_2},
+\end{equation*}
+where $T_K$ is the root of $\sigma_0-aK/(1+\gamma T)+\eta K-\mu T=0$. The width of the bistable window therefore follows in closed form:
+\begin{equation}
+	\Delta R=R_{\mathrm{rec}}-R_{\mathrm{deg}}=\frac{K-A_1\left(T_K-T_0\right)}{A_2}. \tag{S4}
+\end{equation}
+For the parameters of Table~S2, $T_0=0.893$, $T_K=0.909$, $A_1(T_K-T_0)=0.0501$ and $K=0.410$, so $\Delta R=19.0$~mm~yr$^{-1}$. Numerical continuation of the equilibrium curve returns the same two points, at 36.0 and 55.0~mm~yr$^{-1}$ (Appendix~B), so the two thresholds are confirmed by two independent routes.
+
+\subsubsection*{D.2 Bistability is a property of the equations, not of the calibration}
+
+Because $A_2>0$, Eq.~(S4) shows that the model is bistable if and only if
+\begin{equation}
+	K > A_1\left(T_K-T_0\right). \tag{S5}
+\end{equation}
+This condition contains neither $A_2$ nor $\rho$: the water-use efficiency rescales the position of the window but cannot destroy it, and the intrinsic rate does not enter it at all. At the baseline parameters $K/[A_1(T_K-T_0)]=0.410/0.050=8.2$, so the inequality holds by a factor of 8.2.
+
+The bistability therefore follows from the sign of the single combination of parameters in Eq.~(S5), and it is the supply term of $A(T,R)$ that makes that combination positive.
+
+\subsubsection*{D.3 The position of the thresholds is not identified by the record}
+
+Both thresholds in Eq.~(S4) are exactly inversely proportional to $A_2$, so $A_2$ fixes their absolute position while leaving their ratio unchanged. Table~\ref{tab:s4} evaluates this scaling.
+
+\begin{table}[H]
+	\centering
+	\caption{Position of the two thresholds when the water-use efficiency $A_2$ is multiplied by a factor $f$, all other parameters held at Table~S2. The ratio $R_{\mathrm{rec}}/R_{\mathrm{deg}}$ is invariant.}
+	\label{tab:s4}
+	\begin{tabular}{ccccc}
+		\toprule
+		$f$ & $A_2$ (mm$^{-1}$) & $R_{\mathrm{deg}}$ & $R_{\mathrm{rec}}$ & $\Delta R$ \\
+		\midrule
+		0.60 & 0.01136 & 60.0 & 91.7 & 31.7 \\
+		0.80 & 0.01515 & 45.0 & 68.8 & 23.8 \\
+		1.00 & 0.01894 & 36.0 & 55.0 & 19.0 \\
+		1.25 & 0.02367 & 28.8 & 44.0 & 15.2 \\
+		1.60 & 0.03030 & 22.5 & 34.4 & 11.9 \\
+		\bottomrule
+	\end{tabular}
+	\caption*{Note: thresholds and width in mm~yr$^{-1}$. The ratio is 1.528 in every row.}
+\end{table}
+
+A $\pm10\%$ change in $A_2$ alone moves $R_{\mathrm{rec}}$ between 50.0 and 61.1~mm~yr$^{-1}$ and $R_{\mathrm{deg}}$ between 32.7 and 40.0~mm~yr$^{-1}$, which is comparable with the whole width of the window. The record constrains the state range (cover 0.129--0.399, stress $0.893\pm0.026$) and the direction of the change, but a monotone trajectory without a collapse carries almost no information on how much water is needed to move the Allee threshold by a given amount; that is what $A_2$ measures. To check that this is a property of the record and not of the baseline point, Table~\ref{tab:s5} perturbs all ten model parameters simultaneously and re-solves both thresholds for every draw.
+
+\begin{table}[H]
+	\centering
+	\caption{Monte-Carlo perturbation of all ten parameters of Table~S2 (independent uniform draws, 12,000 per row). A draw is counted as bistable when it produces a positive window at $R>0$. Ranges are 5th--95th percentiles over the draws that satisfy this condition.}
+	\label{tab:s5}
+	\begin{tabular}{lccccc}
+		\toprule
+		Perturbation & Bistable & $R_{\mathrm{deg}}$ & $R_{\mathrm{rec}}$ & $\Delta R$ & Median \\
+		\midrule
+		none (Table~S2) & -- & 36.0 & 55.0 & 19.0 & -- \\
+		$\pm10\%$ & 98.9\% & 10.1--67.8 & 32.5--83.0 & 9.2--28.6 & 36.1 / 55.1 \\
+		$\pm20\%$ & 80.6\% & 4.6--98.6 & 24.2--114.4 & 3.4--38.4 & 39.2 / 58.6 \\
+		\bottomrule
+	\end{tabular}
+	\caption*{Note: last column gives the median $R_{\mathrm{deg}}/R_{\mathrm{rec}}$ pair. Units are mm~yr$^{-1}$.}
+\end{table}
+
+Two conclusions follow. First, bistability is robust: a simultaneous $\pm10\%$ perturbation of ten parameters still leaves a positive window in 99\% of the draws, and the median thresholds move by less than 1~mm~yr$^{-1}$. Second, the position is not: the same draws spread the recovery threshold over 33--83~mm~yr$^{-1}$.
+
+\subsubsection*{D.4 What would identify them}
+
+Three observations would pin $A_2$ and with it the position of the thresholds: (i) a documented collapse, that is, a period in which the effective input falls below $R_{\mathrm{deg}}$ while the corridor still carries vegetation, which brackets the degradation threshold from above and below; (ii) a controlled reduction of conveyance over several years with continued monitoring of cover, which would trace the descending branch directly; and (iii) an independent estimate of the fraction of the conveyed volume that reaches the root zone, which enters $R$ through $\kappa$ (Eq.~S3) and would fix the horizontal scale of the whole diagram. None of the three is available for 2000--2023.
+
+\subsubsection*{D.5 A minimal empirical screen, and what it does not show}
+
+The existing point table permits one minimal, fully reproducible screen. For the corridor points we compared the BIC of a one-component Gaussian mixture with that of a two-component mixture, using a fixed random subsample of 6,000 points and 40 EM restarts (script \texttt{bimodality\_test.py} in the Supplementary Data). Two components were favoured for the pooled 2000--2023 sample ($\Delta$BIC $=2.3\times10^3$, modes at NDVI 0.091 and 0.130), for 2000--2004 ($5.8\times10^3$, 0.075 and 0.113) and for 2019--2023 ($1.4\times10^3$, 0.104 and 0.157). The separation of the fitted modes therefore increases from about 0.04 to 0.05 NDVI over the record.
+
+The 72,000 corridor points contain repeated locations across years and are spatially autocorrelated, so their effective sample size is much smaller than the nominal one; the BIC is correspondingly over-confident. A smooth spatial gradient in distance to the channel, or the temporal greening trend, can also produce a bimodal marginal distribution without two alternative stable states. The 0.01-wide histogram bins place the two apparent peaks in adjacent bins, and the mixture fit is not evidence of a barrier between them. The screen is therefore consistent with a mosaic of low- and high-cover patches, but it does not identify hysteresis.
+
+The minimum informative test of the mechanism itself is a replicated press experiment. At one water input inside the window, plots with similar soil and groundwater conditions but initial cover on opposite sides of the unstable branch $P^{\dagger}$ should diverge: low-cover plots should remain low and high-cover plots should remain high. If instead both recover, or both collapse, the Allee threshold is not supported. A natural analogue is a monitored drawdown that carries initially low- and high-cover stands through the same interval of $R$; the 2000--2023 record contains no such reversal. Transpiration of \textit{Populus euphratica} responds directly to groundwater and atmospheric demand (Si et al., 2015; Li et al., 2016) and is modulated by stand structure (Qiao et al., 2025), so sap-flux monitoring supplies the response variable such a press experiment needs. The point-table screen and the directional press experiment together define the smallest observation programme that could distinguish the bistable hypothesis from a monotone response.
+
+\subsection*{References for Supplementary Material}
+
+\begin{thebibliography}{99}
+	\bibitem{TRBA}
+	Tarim River Basin Authority, 2000--2026. Ecological water-conveyance announcements and annual conveyance disclosures. Urumqi: Tarim River Basin Authority (in Chinese).
+
+	\bibitem{Sandholt2002}
+	Sandholt, I., Rasmussen, K., Andersen, J., 2002. A simple interpretation of the surface temperature/vegetation index space for assessment of surface moisture status. \textit{Remote Sensing of Environment}, 79(2--3): 213--224.
+
+	\bibitem{Wan2004}
+	Wan, Z., Zhang, Y., Zhang, Q., Li, Z.L., 2004. Quality assessment and validation of the MODIS global land surface temperature. \textit{International Journal of Remote Sensing}, 25(1): 261--274.
+
+	\bibitem{Qiao2025}
+	Qiao, X., Yan, X., Tao, L., Dong, C., Ali, S., Waheed, A., Hailiang, X., 2025. Size-asymmetric and spatially structured competition shapes \textit{Populus euphratica} stands in the lower Tarim river riparian zone. \textit{Ecological Indicators}, 181: 114465.
+
+	\bibitem{Fu2015}
+	Fu, B., Burgher, I., 2015. Riparian vegetation NDVI dynamics and its relationship with climate, surface water and groundwater. \textit{Journal of Arid Environments}, 113: 59--68.
+
+	\bibitem{Si2015}
+	Si, J., Feng, Q., Yu, T., Zhao, C., 2015. Nighttime sap flow and its driving forces for \textit{Populus euphratica} in a desert riparian forest, Northwest China. \textit{Journal of Arid Land}, 7(5): 665--674.
+
+	\bibitem{Li2016}
+	Li, W., Si, J., Yu, T., Li, X., 2016. Response of \textit{Populus euphratica} Oliv. sap flow to environmental variables for a desert riparian forest in the Heihe River Basin, Northwest China. \textit{Journal of Arid Land}, 8(4): 591--603.
+
+	\bibitem{Li2010}
+	Li, W., Hao, X., Chen, Y., Zhang, L., Ma, X., Zhou, H., 2010. Response of groundwater chemical characteristics to ecological water conveyance in the lower reaches of the Tarim River, Xinjiang, China. \textit{Hydrological Processes}, 24(2): 187--195.
+
+	\bibitem{Chen2015}
+	Chen, Y., Li, W., Xu, C., Ye, Z., Chen, Y., 2015. Desert riparian vegetation and groundwater in the lower reaches of the Tarim River basin. \textit{Environmental Earth Sciences}, 73(2): 547--558.
+
+	\bibitem{Hao2014}
+	Hao, X., Li, W., 2014. Impacts of ecological water conveyance on groundwater dynamics and vegetation recovery in the lower reaches of the Tarim River in northwest China. \textit{Environmental Monitoring and Assessment}, 186(11): 7605--7616.
+
+	\bibitem{vonHardenberg2001}
+	von Hardenberg, J., Meron, E., Shachak, M., Zarmi, Y., 2001. Diversity of vegetation patterns and desertification. \textit{Physical Review Letters}, 87(19): 198101.
+
+	\bibitem{Klausmeier1999}
+	Klausmeier, C.A., 1999. Regular and irregular patterns in semiarid vegetation. \textit{Science}, 284(5421): 1826--1828.
+
+	\end{thebibliography}
+
+\end{document}
+

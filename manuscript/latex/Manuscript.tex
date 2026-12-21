@@ -1,0 +1,561 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[mathlines]{lineno}
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\cnotenum#1{}%
+  \def\@corref#1{}%
+}
+\makeatother
+\sloppy
+\graphicspath{{figure/}{figure/media/}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Closed-form bistability thresholds in a planar vegetation--water model}
+
+\author{Yingxin Pang}
+\author[cor1]{Jianwei Shen\corref{cor1}}
+\ead{xcjwshen@gmail.com}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation{organization={School of Mathematics and Statistics, North China University of Water Resources and Electric Power},
+	city={Zhengzhou}, postcode={450046}, country={China}}
+
+\begin{abstract}
+Bistable vegetation--water models imply that a degraded stand needs more water to recover than to persist, yet the two thresholds that delimit the bistable range are usually found numerically. We analyse a planar system in which a cover $P\in[0,K]$ and a water-stress variable $T$ interact through an Allee threshold $A(T,R)$ that increases with stress and decreases with the supply $R$. For every such threshold the equilibria lie on three branches, bare, saturated and interior ($P=A(T,R)$), and the boundary states exchange stability with the interior branch at transcritical bifurcations at $R_{\mathrm{rec}}$ and $R_{\mathrm{deg}}$, the solutions of $A(T_0,R_{\mathrm{rec}})=0$ and $A(T_K,R_{\mathrm{deg}})=K$; a bistable window exists if and only if $R_{\mathrm{deg}}<R_{\mathrm{rec}}$, equivalently $A(T_K,R_{\mathrm{rec}})<K$. For the affine threshold $A=A_0+A_1T-A_2R$ these values are explicit, $R_{\mathrm{deg}}=(A_0+A_1T_K-K)/A_2$ and $R_{\mathrm{rec}}=(A_0+A_1T_0)/A_2$, with $T_0=\sigma_0/\mu$ and $T_K$ the root of a scalar equation, the window is non-empty if and only if $K>A_1(T_K-T_0)$, and its width is $[K-A_1(T_K-T_0)]/A_2$. A Dulac function excludes periodic orbits when $\mu>\rho K^2/4+a\gamma K$, so that the two stable states and the saddle exhaust the dynamics. For the lower Tarim River the thresholds are 36.0 and 55.0~mm~yr$^{-1}$.
+\end{abstract}
+
+\begin{keyword}
+Bistability \sep Allee threshold \sep Transcritical bifurcation \sep Vegetation--water model
+\end{keyword}
+
+\end{frontmatter}
+\linenumbers
+
+\section{Introduction}
+
+Alternative stable states are the standard explanation for the asymmetry between the collapse and the recovery of vegetated ecosystems. Such a system possesses a range of the external driver in which both a degraded and a vegetated state are stable, so that the driver value at which an intact system collapses is lower than the value at which a degraded system recovers \cite{Scheffer2001, Rietkerk2004}. The two ends of that range, and the width between them, are the quantities a management decision needs, and they are properties of the equilibrium structure of the model rather than of any particular trajectory.
+
+Vegetation--water models of drylands reproduce this structure. The Klausmeier model \cite{Klausmeier1999}, the Rietkerk--Dekker framework \cite{Rietkerk2002, Dekker2007} and the amplitude-equation reductions of von Hardenberg et al.\ \cite{vonHardenberg2001} are spatially extended, and their bistability appears as a fold of a patterned branch. Bifurcation analyses of these models \cite{Siteur2014, Zelnik2013, Meron2012} locate the fold by numerical continuation, and recent work relates the resulting multistability to spatial self-organisation \cite{Bastiaansen2018, Ge2023, Bai2025}. In each case the thresholds are found numerically, and their dependence on the parameters is then explored by sampling.
+
+A different route to bistability is a persistence barrier of Allee type: if the per-capita growth rate of a stand is negative below some cover, the bare state becomes an attractor even where water is available. K\'efi et al.~\cite{Kefi2007} analysed a facilitation model of arid vegetation in which local facilitation generates precisely such a barrier, and showed that the resulting bistability organises the transitions between the vegetated and the degraded state. The same conclusion was reached for grazing systems by van de Koppel et al.~\cite{vandeKoppel2002}, and the Allee mechanism itself is classical \cite{Dennis1989, Courchamp2008}. In all of these models the barrier is an emergent property of the interaction between the state variables, so that its value, and with it the location of the two ends of the bistable range, has to be obtained numerically.
+
+The question addressed in this paper is whether, for a model in which the barrier is an explicit function of the state and of the driver, the two ends of the bistable range can be written in closed form, and whether the resulting equilibrium structure can be shown to exhaust the dynamics. The object of study is the planar autonomous system
+\begin{equation}
+	\frac{\mathrm{d}P}{\mathrm{d}t} = \rho P\bigl(P-A(T,R)\bigr)(K-P),
+	\label{eq:cover}
+\end{equation}
+\begin{equation}
+	\frac{\mathrm{d}T}{\mathrm{d}t} = \sigma_0 - \frac{aP}{1+\gamma T} + \eta P - \mu T,
+	\label{eq:stress}
+\end{equation}
+in which $P$ is a dimensionless cover, $T$ a dimensionless water stress, $R$ a scalar water supply and the remaining symbols are positive constants. The threshold is assumed only to be smooth with $A_T>0$ and $A_R<0$: the results of Section~2 are proved for this class, while the affine form $A(T,R)=A_0+A_1T-A_2R$ treated in Section~2.7 yields closed forms. The factor $P-A(T,R)$ is an Allee threshold: cover grows towards its saturation $K$ only while $P>A(T,R)$, and declines below it.
+
+The problem splits into four questions. (Q1) Which equilibria does \eqref{eq:cover}--\eqref{eq:stress} possess, and how do they depend on $R$? (Q2) At which values of $R$ does the stability of an equilibrium change, and what is the type of the change? (Q3) Under which condition on the parameters is there a range of $R$ in which two stable states coexist, and how wide is that range? (Q4) Is the resulting structure exhaustive, that is, are there trajectories that never approach an equilibrium?
+
+The answers are given in Section~2 for every smooth threshold with $A_T>0$ and $A_R<0$. The equilibria lie on three branches, a bare state, a saturated state and an interior branch on which $P=A(T,R)$ (Proposition~\ref{prop:equilibria}); the two boundary branches exchange stability with the interior branch at transcritical bifurcations (Theorem~\ref{thm:transcritical}), at the values $R_{\mathrm{deg}}$ and $R_{\mathrm{rec}}$ defined by $A(T_K,R_{\mathrm{deg}})=K$ and $A(T_0,R_{\mathrm{rec}})=0$. A bistable window exists if and only if $R_{\mathrm{deg}}<R_{\mathrm{rec}}$, equivalently $A(T_K,R_{\mathrm{rec}})<K$, and its width is the difference of the two values (Corollary~\ref{cor:window}); with the affine threshold this criterion reads $K>A_1(T_K-T_0)$, a condition that contains neither the supply efficiency $A_2$ nor the rate $\rho$, and the two bifurcation values and the width are explicit. A Dulac function excludes periodic orbits when $\mu>\rho K^2/4+a\gamma K$, so that every bounded orbit converges to an equilibrium and the bistability is global rather than local (Theorem~\ref{thm:dulac}). The sensitivities of the two thresholds, for the affine threshold, follow by differentiation (Proposition~\ref{prop:sensitivity}), which identifies the combinations that control the position of the window and those that control only its width.
+
+The analysis is applied in Section~3 to the lower Tarim River, where $P$ is a corridor-scaled cover index derived from MODIS greenness, $T$ a dryness index derived from land-surface temperature and $R$ the effective water input implied by the annual ecological water transfer. Parameter values are estimated from a 24-year record (2000--2023) and from the published water balance, and the closed-form thresholds are compared with the observed states. The example is used in the way an applied problem should be used: the theorems fix which combinations of parameters the data can and cannot determine, and the data supply the numerical values.
+
+Section~4 relates the results to the models cited above, separates the structural from the observational content of the thresholds, and states the limitations. Section~5 concludes.
+
+\section{Model and main results}
+\label{sec:model}
+
+\subsection{Standing assumptions}
+
+The state space is $D=[0,K]\times[0,\infty)$. The threshold $A$ is required only to be monotone, so that the results of this section hold for a class of systems and not for the affine threshold alone; the affine case is the one for which the thresholds can also be written in closed form.
+
+\begin{itemize}
+\item[(A1)] $\rho>0$, $K>0$, $a>0$, $\gamma>0$, $\eta>0$, $\mu>0$, $\sigma_0>0$, and $A:\mathbb{R}^2\to\mathbb{R}$ is continuously differentiable with $A_T>0$ and $A_R<0$;
+\item[(A2)] $\mu>aK\gamma$;
+\item[(A3)] $\sigma_0>K(a-\eta)^+$, where $x^+=\max\{x,0\}$;
+\item[(A4)] for every $R$ considered the equations $A(T,R)=0$ and $A(T,R)=K$ have solutions $T_a(R)<T_b(R)$, and
+\begin{equation}
+\begin{gathered}
+\mu>\frac{a\gamma K}{\bigl(1+\gamma T_a(R)\bigr)^2}+M_R\Bigl(\eta-\frac{a}{1+\gamma T_b(R)}\Bigr)^+,\\
+M_R=\max_{T\in[T_a(R),T_b(R)]}A_T(T,R).
+\end{gathered}
+\label{eq:A4}
+\end{equation}
+\end{itemize}
+
+Because $A(\cdot,R)$ is strictly increasing, the solutions $T_a(R)$ and $T_b(R)$ are unique when they exist, and $I_R=[T_a(R),T_b(R)]$ is exactly the set of stresses at which the interior branch of \eqref{eq:cover} carries a cover between $0$ and $K$. Assumption (A2) says that stress dissipates faster than the vegetation can generate it at saturation, (A3) that bare ground generates stress, and (A4) is an inequality among the parameters at a given $R$; Section~3.2 checks it on the parameter range used there.
+
+\begin{lemma}
+\label{lem:hprime}
+Under (A1)--(A4), $h'(T)<0$ for every $T\in I_R$.
+\end{lemma}
+
+\begin{proof}
+Since $A$ is increasing in $T$, one has $0\le A\le K$ on $I_R$, and
+$h'(T)=\frac{a\gamma A}{(1+\gamma T)^2}-\mu+A_T(T,R)\bigl(\eta-\frac{a}{1+\gamma T}\bigr)$.
+On $I_R$ the first term is at most $a\gamma K/(1+\gamma T_a(R))^2$, the factor $A_T$ is at most $M_R$, and $\eta-a/(1+\gamma T)\le(\eta-a/(1+\gamma T_b(R)))^+$ because $T\le T_b(R)$. Hence $h'$ is bounded above by the right-hand side of \eqref{eq:A4}, and $h'<0$ on $I_R$.
+\end{proof}
+
+It is convenient to introduce
+\begin{equation}
+\begin{gathered}
+T_0=\frac{\sigma_0}{\mu},\qquad
+g(T)=\sigma_0-\frac{aK}{1+\gamma T}+\eta K-\mu T,\\
+h(T)=\sigma_0-\frac{aA(T,R)}{1+\gamma T}+\eta A(T,R)-\mu T,
+\end{gathered}
+\label{eq:h}
+\end{equation}
+where $g$ depends on neither $R$ nor $A$.
+
+\subsection{Invariance and boundedness}
+
+\begin{proposition}
+\label{prop:invariance}
+Under (A1)--(A3), $D$ is positively invariant and every orbit starting in $D$ remains in the compact set $[0,K]\times[0,T_{\max}]$ with $T_{\max}=(\sigma_0+\eta K)/\mu$.
+\end{proposition}
+
+\begin{proof}
+The lines $P=0$ and $P=K$ are invariant because $\mathrm{d}P/\mathrm{d}t=0$ on them. On $T=0$,
+$\mathrm{d}T/\mathrm{d}t=\sigma_0+P(\eta-a)\ge\sigma_0-K(a-\eta)^+>0$ for $P\in[0,K]$, by (A3), so orbits enter $\{T>0\}$. For $T>T_{\max}$, $\mathrm{d}T/\mathrm{d}t\le\sigma_0+\eta K-\mu T<0$, so $T$ cannot increase beyond $T_{\max}$.
+\end{proof}
+
+Proposition~\ref{prop:invariance} is what makes the planar theory applicable: it excludes orbits that leave the strip and, with (A1), excludes blow-up in finite time.
+
+\subsection{Equilibrium branches}
+
+\begin{proposition}
+\label{prop:equilibria}
+Assume (A1)--(A4) and suppose that the equations $A(T_0,R_{\mathrm{rec}})=0$ and $A(T_K,R_{\mathrm{deg}})=K$ have solutions $R_{\mathrm{rec}}$ and $R_{\mathrm{deg}}$; these are unique, because $A$ is strictly decreasing in $R$. Then:
+\begin{enumerate}
+\item[(i)] $E_0=(0,T_0)$ is an equilibrium for every $R$;
+\item[(ii)] $E_K=(K,T_K)$, with $T_K$ the unique root of $g(T)=0$ in $(0,\infty)$, is an equilibrium for every $R$;
+\item[(iii)] an interior equilibrium $(P_R,T_R)$ with $0<P_R<K$ exists if and only if $R_{\mathrm{deg}}<R<R_{\mathrm{rec}}$, and then it is unique, with $P_R=A(T_R,R)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On $P=0$ and on $P=K$ the cover equation vanishes identically, and the stress equation reduces to $\sigma_0-\mu T=0$ and to $g(T)=0$ respectively. By (A2), $g'(T)=aK\gamma/(1+\gamma T)^2-\mu<0$, while $g(0)=\sigma_0+K(\eta-a)>0$ by (A3) and $g(T)\to-\infty$ as $T\to\infty$; hence $T_K$ exists and is unique.
+
+For the interior branch, $\mathrm{d}P/\mathrm{d}t=0$ with $0<P<K$ requires $P=A(T,R)$, and $\mathrm{d}T/\mathrm{d}t=0$ then requires $h(T)=0$. On $I_R$ one has $h(T_a(R))=\sigma_0-\mu T_a(R)$ and $h(T_b(R))=g(T_b(R))$, and $h$ is strictly decreasing by Lemma~\ref{lem:hprime}. Because $A(\cdot,R)$ is increasing and $A(T_a(R),R)=0$, the inequality $h(T_a(R))>0$ is equivalent to $T_a(R)<T_0$, hence to $A(T_0,R)>0$, hence to $R<R_{\mathrm{rec}}$; likewise $h(T_b(R))=g(T_b(R))<0$ is equivalent to $T_b(R)>T_K$, hence to $A(T_K,R)<K$, hence to $R>R_{\mathrm{deg}}$. A root in $I_R$ therefore exists if and only if $R_{\mathrm{deg}}<R<R_{\mathrm{rec}}$, and it is unique.
+\end{proof}
+
+\subsection{Local stability}
+
+The Jacobian of \eqref{eq:cover}--\eqref{eq:stress} at a point $(P,T)$ is
+\begin{equation}
+J(P,T)=
+\begin{pmatrix}
+\rho\bigl[(2P-A)(K-P)-P(P-A)\bigr] & -\rho A_T(T,R)\,P(K-P)\\[1ex]
+\eta-\dfrac{a}{1+\gamma T} & \dfrac{a\gamma P}{(1+\gamma T)^2}-\mu
+\end{pmatrix}.
+\label{eq:jacobian}
+\end{equation}
+
+\begin{theorem}
+\label{thm:stability}
+Assume (A1)--(A4). Then:
+\begin{enumerate}
+\item[(a)] $E_0$ has eigenvalues $\lambda_0=-\rho A(T_0,R)K$ and $-\mu$, and is locally asymptotically stable if and only if $R<R_{\mathrm{rec}}$;
+\item[(b)] $E_K$ has eigenvalues $\lambda_K=-\rho K\bigl(K-A(T_K,R)\bigr)$ and $a\gamma K/(1+\gamma T_K)^2-\mu$, the second of which is negative by (A2), and $E_K$ is locally asymptotically stable if and only if $R>R_{\mathrm{deg}}$;
+\item[(c)] the interior equilibrium, when it exists, is a hyperbolic saddle, with
+\begin{equation}
+\det J=\rho P_R(K-P_R)\,h'(T_R)<0 .
+\label{eq:det}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $P=0$ the entries $J_{11}$ and $J_{12}$ of \eqref{eq:jacobian} are $-\rho A(T_0,R)K$ and $0$, so $J$ is triangular and the eigenvalues are the diagonal entries, that of the second coordinate being $-\mu<0$. Hence $E_0$ is stable if and only if $A(T_0,R)>0$, that is to say $R<R_{\mathrm{rec}}$. At $P=K$ the same argument gives $-\rho K(K-A(T_K,R))$ and $a\gamma K/(1+\gamma T_K)^2-\mu$; the latter is negative by (A2), and the former is negative if and only if $R>R_{\mathrm{deg}}$.
+
+At $P_R=A(T_R,R)$ one has $J_{11}=\rho P_R(K-P_R)>0$ and $J_{12}=-\rho A_T(T_R,R)\,P_R(K-P_R)$, whence
+$\det J=\rho P_R(K-P_R)\bigl[\tfrac{a\gamma P_R}{(1+\gamma T_R)^2}-\mu+A_T(T_R,R)\bigl(\eta-\tfrac{a}{1+\gamma T_R}\bigr)\bigr]$.
+The bracket is $h'(T_R)$, so $\det J=\rho P_R(K-P_R)h'(T_R)<0$ by Lemma~\ref{lem:hprime} and (A4), which is \eqref{eq:det}; a negative determinant in the plane means a saddle.
+\end{proof}
+
+\subsection{The two bifurcations are transcritical}
+
+\begin{theorem}
+\label{thm:transcritical}
+Under (A1)--(A4), the interior branch meets the bare branch $P=0$ at $R=R_{\mathrm{rec}}$ and the saturated branch $P=K$ at $R=R_{\mathrm{deg}}$, and at each of these values the two branches exchange stability through a transcritical bifurcation. No saddle-node bifurcation occurs on either boundary branch.
+\end{theorem}
+
+\begin{proof}
+At $R=R_{\mathrm{rec}}$ one has $A(T_0,R)=0$ and hence $\lambda_0=0$ in Theorem~\ref{thm:stability}a, while the other eigenvalue is $-\mu<0$; the vanishing eigenvalue depends on $R$ through $\lambda_0(R)=-\rho K\,A(T_0,R)$, so
+\begin{equation}
+\frac{\mathrm{d}\lambda_0}{\mathrm{d}R}=-\rho K A_R(T_0,R_{\mathrm{rec}})>0 .
+\label{eq:trans1}
+\end{equation}
+At $R=R_{\mathrm{deg}}$ one has $A(T_K,R)=K$ and hence $\lambda_K=0$ in Theorem~\ref{thm:stability}b, with second eigenvalue $a\gamma K/(1+\gamma T_K)^2-\mu<0$; and
+\begin{equation}
+\frac{\mathrm{d}\lambda_K}{\mathrm{d}R}=\rho K A_R(T_K,R_{\mathrm{deg}})<0 .
+\label{eq:trans2}
+\end{equation}
+In both cases exactly one eigenvalue vanishes, it crosses zero with non-vanishing speed because $A_R<0$, and the other eigenvalue is bounded away from zero; this is the defining configuration of a transcritical bifurcation in the plane~\cite{Kuznetsov2004}. A saddle-node bifurcation would require the two branches to meet tangentially with a double zero eigenvalue, which \eqref{eq:trans1}--\eqref{eq:trans2} exclude.
+\end{proof}
+
+\begin{remark}
+The distinction is not terminological. A fold would make the number of equilibria change by two at a single value of $R$ and would leave the two stable states on the same side of the bifurcation in the $(R,P)$ plane; here each boundary branch changes its stability at its own value of $R$ and keeps its identity, which is what produces the interval of coexistence.
+\end{remark}
+
+\subsection{The bistable window}
+
+\begin{corollary}
+\label{cor:window}
+Assume (A1)--(A4). The interval $(R_{\mathrm{deg}},R_{\mathrm{rec}})$ is non-empty if and only if $R_{\mathrm{deg}}<R_{\mathrm{rec}}$, equivalently if and only if $A(T_K,R_{\mathrm{rec}})<K$; its width is $\Delta R=R_{\mathrm{rec}}-R_{\mathrm{deg}}$. For $R\in(R_{\mathrm{deg}},R_{\mathrm{rec}})$ both $E_0$ and $E_K$ are stable and the interior saddle separates their basins.
+\end{corollary}
+
+\begin{proof}
+$R_{\mathrm{deg}}<R_{\mathrm{rec}}$ is equivalent to $A(T_K,R_{\mathrm{rec}})<A(T_K,R_{\mathrm{deg}})=K$ because $A(T_K,\cdot)$ is strictly decreasing, and the width is the difference. Stability of both boundary states is Theorem~\ref{thm:stability}a,b; the saddle is Theorem~\ref{thm:stability}c.
+\end{proof}
+
+\subsection{The affine threshold: closed forms}
+
+For $A(T,R)=A_0+A_1T-A_2R$ one has $A_T\equiv A_1$, hence $M_R=A_1$, and $T_a(R)=(A_2R-A_0)/A_1$, $T_b(R)=T_a(R)+K/A_1$. With these substitutions the quantities of Proposition~\ref{prop:equilibria} and Corollary~\ref{cor:window} become explicit:
+\begin{equation}
+R_{\mathrm{rec}}=\frac{A_0+A_1T_0}{A_2},
+\label{eq:Rrec2}
+\end{equation}
+\begin{equation}
+R_{\mathrm{deg}}=\frac{A_0+A_1T_K-K}{A_2},
+\label{eq:Rdeg2}
+\end{equation}
+\begin{equation}
+K>A_1(T_K-T_0),
+\label{eq:criterion}
+\end{equation}
+\begin{equation}
+\Delta R=\frac{K-A_1(T_K-T_0)}{A_2}.
+\label{eq:width}
+\end{equation}
+Criterion \eqref{eq:criterion} is the sharp statement of what makes the system bistable, and it is worth reading term by term. The left-hand side is the saturated cover; the right-hand side is the amount by which stress raises the Allee threshold between the bare branch and the saturated branch. Bistability therefore requires that the cover at saturation be larger than the stress-induced rise of the persistence barrier. Neither the supply efficiency $A_2$ nor the rate $\rho$ enters \eqref{eq:criterion}: $A_2$ rescales the position and the width of the window without being able to close it, and $\rho$ rescales time only. This is why the thresholds are structural properties of \eqref{eq:cover}--\eqref{eq:stress} and not of its calibration, and it is the content of the general criterion of Corollary~\ref{cor:window} in the affine case.
+
+\subsection{Absence of periodic orbits}
+
+Theorem~\ref{thm:stability} is local. The next result shows that, for a wide range of parameters that includes the calibrated set of Section~3, the local picture is also the global one. It does not use the monotonicity of $A$: only the sign of $A_T$ matters, and even that only through $F$.
+
+\begin{theorem}
+\label{thm:dulac}
+Assume (A1)--(A4) and
+\begin{equation}
+\mu>\frac{\rho K^2}{4}+a\gamma K .
+\label{eq:dulac}
+\end{equation}
+Then \eqref{eq:cover}--\eqref{eq:stress} has no periodic orbit in $(0,K)\times(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Let $F$ and $G$ denote the right-hand sides of \eqref{eq:cover} and \eqref{eq:stress} and take the Dulac function $B(P,T)=1/\bigl(P(K-P)\bigr)$, which is positive and smooth on $(0,K)\times(0,\infty)$. Since $BF=\rho(P-A)$ and $BG=G/\bigl(P(K-P)\bigr)$,
+\begin{equation}
+\frac{\partial(BF)}{\partial P}+\frac{\partial(BG)}{\partial T}
+=\frac{\rho P(K-P)+a\gamma P/(1+\gamma T)^2-\mu}{P(K-P)} .
+\label{eq:divergence}
+\end{equation}
+The numerator is bounded above by $\rho K^2/4+a\gamma K-\mu$, which is negative by \eqref{eq:dulac}; hence the divergence \eqref{eq:divergence} keeps one sign, and the criterion of Bendixson--Dulac excludes periodic orbits. The boundary components $P=0$ and $P=K$ are invariant and carry no periodic orbit, so no periodic orbit exists in $D$ either.
+\end{proof}
+
+Combining Theorems~\ref{thm:stability} and \ref{thm:dulac} with the Poincar\'e--Bendixson theorem~\cite{Perko2001} and Proposition~\ref{prop:invariance} gives the global picture: every orbit converges to an equilibrium; for $R<R_{\mathrm{deg}}$ the only stable equilibrium is $E_0$, for $R>R_{\mathrm{rec}}$ it is $E_K$, and in between the two basins are separated by the stable manifold of the interior saddle. The local bifurcation diagram of Section~2.5 is therefore the complete phase portrait, not merely its linear part.
+
+\begin{remark}
+Condition \eqref{eq:dulac} is sufficient, not necessary, and it is far from restrictive for ecological parameter values: it compares the dissipation rate of stress with the rate at which vegetation modifies stress, both evaluated at saturation. For the parameters of Section~3 the left-hand side is $0.80$ and the right-hand side $0.24$.
+\end{remark}
+
+\subsection{Sensitivity of the two thresholds}
+
+For the affine threshold the two thresholds are explicit, and so are their derivatives. Write $\partial_\theta$ for $\partial/\partial\theta$.
+
+\begin{proposition}
+\label{prop:sensitivity}
+Under (A1)--(A4), for $A(T,R)=A_0+A_1T-A_2R$,
+\begin{align}
+\partial_{A_0}R_{\mathrm{rec}}&=\frac{1}{A_2}, &
+\partial_{A_1}R_{\mathrm{rec}}&=\frac{T_0}{A_2}, &
+\partial_{A_2}R_{\mathrm{rec}}&=-\frac{R_{\mathrm{rec}}}{A_2},\\
+\partial_{\sigma_0}R_{\mathrm{rec}}&=\frac{A_1}{A_2\mu}, &
+\partial_{\mu}R_{\mathrm{rec}}&=-\frac{A_1\sigma_0}{A_2\mu^2}, &
+\partial_{K}R_{\mathrm{deg}}&=\frac{A_1\partial_KT_K-1}{A_2},\\
+\partial_{A_0}R_{\mathrm{deg}}&=\frac{1}{A_2}, &
+\partial_{A_1}R_{\mathrm{deg}}&=\frac{T_K}{A_2}, &
+\partial_{A_2}R_{\mathrm{deg}}&=-\frac{R_{\mathrm{deg}}}{A_2},
+\end{align}
+with $\partial_\theta R_{\mathrm{deg}}=\frac{A_1}{A_2}\partial_\theta T_K$ for $\theta\in\{\sigma_0,\mu,a,\gamma,\eta\}$ and $\partial_\rho R_{\mathrm{deg}}=\partial_\rho R_{\mathrm{rec}}=0$, where $\partial_\theta T_K=-g_\theta/g_T$ and
+$g_T=\frac{a\gamma K}{(1+\gamma T_K)^2}-\mu<0$,
+$g_{\sigma_0}=1$, $g_\mu=-T_K$, $g_a=-\frac{K}{1+\gamma T_K}$, $g_\gamma=\frac{aKT_K}{(1+\gamma T_K)^2}$, $g_\eta=K$, $g_K=\eta-\frac{a}{1+\gamma T_K}$.
+Moreover
+\begin{equation}
+\partial_{A_0}\Delta R=0,\qquad
+\partial_{A_2}\Delta R=-\frac{\Delta R}{A_2},
+\label{eq:widthsens}
+\end{equation}
+\begin{equation*}
+\partial_{A_1}\Delta R=-\frac{T_K-T_0}{A_2},\qquad
+\partial_K\Delta R=\frac{1-A_1\partial_KT_K}{A_2}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:Rrec2}--\eqref{eq:Rdeg2}, using that $T_K$ solves $g=0$ and hence $\partial_\theta T_K=-g_\theta/g_T$ for every parameter $\theta$ that appears in $g$; $T_0=\sigma_0/\mu$ does not depend on $K$, $a$, $\gamma$ or $\eta$.
+\end{proof}
+
+Two consequences of Proposition~\ref{prop:sensitivity} are used in Section~3. First, $A_0$ shifts both thresholds by the same amount $1/A_2$ and therefore translates the window without changing its width, as the first entry of \eqref{eq:widthsens} states. Second, the recovery threshold depends on the stress parameters only through $T_0=\sigma_0/\mu$, so that a change in the vegetation--stress coupling leaves it unchanged; the degradation threshold inherits the dependence of $T_K$ on the same parameters. Both statements are visible in Table~\ref{tab:sensitivity} below and neither is an approximation.
+
+\section{Application to the lower Tarim River}
+\label{sec:application}
+
+\subsection{Data and parameter values}
+
+The lower reaches of the Tarim River, Xinjiang, China, support a riparian forest of \textit{Populus euphratica} \cite{Thevs2008, Si2014} between the Daxihaizi Reservoir (87.3795$^\circ$E, 40.6474$^\circ$N) and Taitema Lake (88.3685$^\circ$E, 39.4709$^\circ$N). The reach is about 193~km long and the 1~km buffer on each side of the mapped channel covers about 390~km$^2$. The low-flow regime of the basin has been documented \cite{Sun2012, Sun2018}, and the lower reaches degraded severely before the conveyance programme began \cite{Sun2012}. Since 2000 the reach has been supplied by an annual ecological water transfer \cite{TRBA, Hao2014, Han2015, Zhao2022}, and both the delivered volume and the state of the vegetation are monitored \cite{Bao2017, Zhu2022}.
+
+Two state variables are measured over 2000--2023 from the MODIS products MOD13Q1 (NDVI, 250~m) and MOD11A2 (land-surface temperature, 1~km), composited over the growing season on Google Earth Engine. The cover follows the rescalings of \cite{Gutman1998, Carlson1997} and is the corridor-scaled index
+\begin{equation}
+	P=\frac{\mathrm{NDVI}-\mathrm{NDVI}_{\min}}{\mathrm{NDVI}_{\max}-\mathrm{NDVI}_{\min}},
+	\qquad \mathrm{NDVI}_{\min}=0.053,\quad \mathrm{NDVI}_{\max}=0.230,
+	\label{eq:ndvi}
+\end{equation}
+with the endmembers taken as the 5th and 98th percentiles of the pooled corridor distribution. The stress is the temperature--vegetation dryness index of Sandholt et al.~\cite{Sandholt2002}, computed from the land-surface temperature product of \cite{Wan2004} on the same record. The supply is the effective water input
+\begin{equation}
+	R=R_0+\kappa W,\qquad R_0=28~\mathrm{mm\,yr^{-1}},\quad \kappa=5~\mathrm{mm}\,(10^8\,\mathrm{m^3})^{-1},
+	\label{eq:R}
+\end{equation}
+where $W$ is the annual transferred volume in $10^8$~m$^3$ \cite{TRBA}; $R_0$ is the growing-season effective precipitation and $\kappa$ the effective fraction of the delivered water that reaches the root zone, obtained from the volume spread over the valley floor and an assumed infiltration fraction. Equation~\eqref{eq:R} maps the delivered volume onto the parameter $R$ of \eqref{eq:stress}; it is the only place where the application enters the mathematics.
+
+\begin{table}[tbp]
+	\centering
+	\caption{Parameter values used in Section~\ref{sec:application}. Dimensionless quantities carry no unit.}
+	\label{tab:parameters}
+	\begin{adjustbox}{max width=\columnwidth}
+		\begin{tabular}{p{1.5cm}p{1.75cm}p{1.35cm}p{5.85cm}}
+			\toprule
+			\textbf{Symbol} & \textbf{Unit} & \textbf{Value} & \textbf{Basis} \\
+			\midrule
+			$\rho$ & yr$^{-1}$ & 0.80 & intrinsic cover response rate, of the order of woody-cover change over the record \cite{Qiao2025} \\
+			$K$ & -- & 0.41 & smallest saturation consistent with the observed maximum, $P=0.399$ \\
+			$A_0$ & -- & $-1.637$ & Allee threshold at zero stress and zero supply \\
+			$A_1$ & -- & 3.00 & rise of the threshold with stress; the one freely chosen Allee parameter \\
+			$A_2$ & mm$^{-1}$~yr & 0.0189 & fall of the threshold with supply; fixes the width through \eqref{eq:width} \\
+			$\sigma_0$ & yr$^{-1}$ & 0.714 & stress generation of bare ground; gives $T_0=0.893$, the observed mean dryness \\
+			$a$ & yr$^{-1}$ & 1.00 & scale of vegetation-mediated stress relief \\
+			$\gamma$ & -- & 0.50 & nonlinearity of that relief \cite{Fu2015} \\
+			$\eta$ & yr$^{-1}$ & 0.72 & water consumption of the stand, close to $a/(1+\gamma T)$ \cite{Si2015, Li2016} \\
+			$\mu$ & yr$^{-1}$ & 0.80 & stress dissipation \cite{Li2010, Chen2015} \\
+			\bottomrule
+		\end{tabular}
+	\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:parameters} gives the values. They are not a least-squares fit: the record is monotone in $R$, so it cannot identify the two ends of the window (Section~4.3). The values are chosen so that the two thresholds fall inside the brackets that the record does provide, namely between the inputs of 2000 (33.1~mm~yr$^{-1}$, degraded state observed) and 2003, and around the input of 2012 (55.4~mm~yr$^{-1}$), when the greening of the reach accelerated \cite{Bao2017, Zhu2022, Sun2011}. Of the ten parameters, nine are fixed by observation or by the water balance and the tenth, $A_1$, is chosen; $A_2$ and $A_0$ then follow from the width and from the position of the window.
+
+\subsection{Verification of the assumptions and of the thresholds}
+
+For the values of Table~\ref{tab:parameters} the hypotheses hold: $\mu=0.80>aK\gamma=0.205$ (A2); $\sigma_0=0.714>K(a-\eta)=0.115$ (A3); and the right-hand side of \eqref{eq:A4} lies between $0.180$ and $0.331$ for every $R$ between 30 and 70~mm~yr$^{-1}$, below $\mu=0.80$, which verifies (A4). Condition \eqref{eq:dulac} gives $\mu=0.80>\rho K^2/4+a\gamma K=0.24$.
+
+The scalar equation $g(T_K)=0$ has the root $T_K=0.909$, and $T_0=\sigma_0/\mu=0.893$. Substituting into \eqref{eq:Rrec2}--\eqref{eq:Rdeg2} gives
+\begin{equation}
+	R_{\mathrm{deg}}=36.0~\mathrm{mm\,yr^{-1}},\qquad
+	R_{\mathrm{rec}}=55.0~\mathrm{mm\,yr^{-1}},\qquad
+	\Delta R=19.0~\mathrm{mm\,yr^{-1}},
+	\label{eq:numbers}
+\end{equation}
+and criterion \eqref{eq:criterion} is satisfied by a factor of 8.2, since $K=0.410$ against $A_1(T_K-T_0)=0.0500$. A numerical continuation of the equilibrium curve, independent of \eqref{eq:Rrec2}--\eqref{eq:Rdeg2}, returns the same two values to within 0.1~mm~yr$^{-1}$ and confirms that exactly one eigenvalue vanishes at each of them. Such continuation is standard in bifurcation software \cite{Dhooge2003}.
+
+Figure~\ref{fig:bistable} shows the resulting equilibrium diagram. Four features are those of Corollary~\ref{cor:window}: below $R_{\mathrm{deg}}$ only the bare state is stable; above $R_{\mathrm{rec}}$ only the saturated state is stable; between them both are stable and are joined by the interior branch, which falls from $P=K$ at $R_{\mathrm{deg}}$ to $P=0$ at $R_{\mathrm{rec}}$; and the two ends of the window are not symmetric, their ratio being 1.53.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.64\columnwidth]{Figure_1.pdf}
+	\caption{Equilibrium cover $P^{*}$ against the supply parameter $R$ for the values of Table~\ref{tab:parameters}. Solid lines are stable equilibria, the dashed line is the interior branch of Proposition~\ref{prop:equilibria}, and the band is the window of Corollary~\ref{cor:window}. The arrows give the direction of the two bifurcations of Theorem~\ref{thm:transcritical}: from left to right the bare state loses stability at $R_{\mathrm{rec}}$, from right to left the saturated state loses stability at $R_{\mathrm{deg}}$.}
+	\label{fig:bistable}
+\end{figure}
+
+The criterion in Corollary~\ref{cor:window} depends on $K$ and $A_1$ only through $K>A_1(T_K-T_0)$, so Figure~\ref{fig:region} maps it directly in the $(K,A_1)$ plane. For each $K$ the boundary is $A_1=K/(T_K(K)-T_0)$, with bistability below the curve; the baseline lies inside this region with margin $8.2$.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.60\columnwidth]{Figure_2.pdf}
+	\caption{Bistability region in the $(K,A_1)$ plane for the stress parameters of Table~\ref{tab:parameters}. The boundary $A_1=K/(T_K(K)-T_0)$ is criterion \eqref{eq:criterion}; shading distinguishes the bistable and non-bistable sides, and the red point is the baseline.}
+	\label{fig:region}
+\end{figure}
+
+\paragraph{Continuation-free evaluation.}
+Given parameters satisfying (A1)--(A4), compute $T_0=\sigma_0/\mu$; solve the strictly decreasing scalar equation $g(T)=0$ on $(0,T_{\max})$, $T_{\max}=(\sigma_0+\eta K)/\mu$, by bisection to obtain $T_K$; and return $R_{\mathrm{rec}}$, $R_{\mathrm{deg}}$ and $\Delta R$ from \eqref{eq:Rrec2}, \eqref{eq:Rdeg2} and \eqref{eq:width}.
+The iteration count depends only on tolerance: at $10^{-12}$, with $T_{\max}=1.2615$, bisection uses $\lceil\log_2(T_{\max}/10^{-12})\rceil=41$ scalar evaluations of $g$. Table~\ref{tab:cost} compares this route with the protocol of Appendix~B, which evaluates 801 supply values and resolves the two-dimensional interior branch and its eigenvalues. Both routes agree to within 0.1~mm~yr$^{-1}$; continuation additionally supplies the interior branch and stability indices.
+
+\begin{table}[tbp]
+	\centering
+	\caption{Cost and accuracy of the two evaluations of the same thresholds.}
+	\label{tab:cost}
+	\small
+	\begin{adjustbox}{max width=\columnwidth}
+		\begin{tabular}{@{}p{3.35cm}p{6.25cm}p{3.15cm}@{}}
+		\toprule
+		Procedure & Work and returned quantities & Agreement \\
+		\midrule
+		Closed-form algorithm & one scalar bisection ($41$ evaluations of $g$); returns $R_{\mathrm{deg}}$, $R_{\mathrm{rec}}$, $\Delta R$ & no continuation in $R$ \\
+		Appendix B protocol & $801$ supply values; two-dimensional branch scan and eigenvalue check & within $0.1$~mm~yr$^{-1}$ \\
+		\bottomrule
+		\end{tabular}
+	\end{adjustbox}
+\end{table}
+
+
+
+\subsection{Phase portrait}
+
+Figure~\ref{fig:phase} is the phase portrait at $R=46$~mm~yr$^{-1}$, in the interior of the window. The three equilibria are the bare state $(0,0.893)$, the saturated state $(0.41,0.909)$ and the saddle $(0.192,0.900)$, whose stable manifold separates the two basins. The stress coordinate is magnified because $T$ varies by less than 0.02 among the three points: the separatrix is nearly, but not exactly, vertical in the $(P,T)$ plane. That is the quantitative reason why a single critical cover is a good but not an exact reduction of the separatrix.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.66\columnwidth]{Figure_3.pdf}
+	\caption{Phase portrait at $R=46$~mm~yr$^{-1}$. Grey arrows are the normalised vector field, the green curve is the cover nullcline $P=A(T,R)$ together with the two invariant boundaries, and the orange curve is the stress nullcline. Filled circles are stable equilibria, the open circle is the saddle of Theorem~\ref{thm:stability}c.}
+	\label{fig:phase}
+\end{figure}
+
+\subsection{The thresholds in observable units}
+
+Equation~\eqref{eq:R} turns \eqref{eq:numbers} into delivery volumes, $W_{\mathrm{deg}}=1.6$ and $W_{\mathrm{rec}}=5.4\times10^8$~m$^3$~yr$^{-1}$, against the $7.4\times10^8$~m$^3$~yr$^{-1}$ equivalent of the 2023 input. Equation~\eqref{eq:ndvi} turns the interior branch into a critical greenness: at $R_{\mathrm{deg}}$ the saddle coincides with the saturated branch and the critical NDVI is 0.126, at $R=45$ it is 0.091, and at $R_{\mathrm{rec}}$ it reaches the bare-soil endmember 0.053, where the barrier disappears. Both restatements are images of the same two points under invertible affine maps, so they carry no information beyond \eqref{eq:numbers}; their use is that $W$ is the quantity an operator sets \cite{TRBA} and NDVI the quantity a satellite measures \cite{Sun2011, Zhandong2009}.
+
+\subsection{Sensitivity}
+
+Table~\ref{tab:sensitivity} evaluates Proposition~\ref{prop:sensitivity} at a $\pm10\%$ perturbation of each parameter. The Allee parameters dominate, because each threshold is set by the difference $A_0-A_1T$ rather than by either term alone: $A_1$ moves both thresholds by about 14~mm~yr$^{-1}$ and $A_0$ moves them by 9~mm~yr$^{-1}$ in the opposite direction. The supply efficiency $A_2$ moves the thresholds and the width in inverse proportion. The stress parameters $\sigma_0$ and $\mu$ shift both thresholds in the same direction, through $T_0$ and $T_K$. The vegetation parameters $a$, $\gamma$ and $\eta$ and the saturation $K$ move the degradation threshold and leave the recovery threshold exactly unchanged, in agreement with the second consequence of Proposition~\ref{prop:sensitivity}, because the bare branch carries no vegetation. The rate $\rho$ moves neither threshold.
+
+\begin{table}[tbp]
+	\centering
+	\caption{Local sensitivity of the thresholds to a $\pm10\%$ perturbation of each parameter, computed from Proposition~\ref{prop:sensitivity}. Entries are $R_{\mathrm{deg}}/R_{\mathrm{rec}}$ in mm~yr$^{-1}$.}
+	\label{tab:sensitivity}
+	\begin{adjustbox}{max width=\columnwidth}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Parameter} & \textbf{$-10\%$} & \textbf{$+10\%$} \\
+			\midrule
+			$\rho$   & 36.0 / 55.0 & 36.0 / 55.0 \\
+			$A_0$    & 44.6 / 63.6 & 27.4 / 46.4 \\
+			$A_1$    & 21.6 / 40.9 & 50.4 / 69.1 \\
+			$A_2$    & 40.0 / 61.1 & 32.7 / 50.0 \\
+			$K$      & 37.9 / 55.0 & 34.1 / 55.0 \\
+			$\sigma_0$ & 19.8 / 40.9 & 52.0 / 69.1 \\
+			$a$      & 42.3 / 55.0 & 29.5 / 55.0 \\
+			$\gamma$ & 34.0 / 55.0 & 37.9 / 55.0 \\
+			$\eta$   & 29.3 / 55.0 & 42.6 / 55.0 \\
+			$\mu$    & 54.4 / 70.7 & 21.2 / 42.1 \\
+			\bottomrule
+		\end{tabular}
+	\end{adjustbox}
+\end{table}
+
+Figure~\ref{fig:tornado} plots Table~\ref{tab:sensitivity} as deviations from the baseline: $\mu$, $\sigma_0$, $A_1$ and $A_0$ dominate, $K$ and $\gamma$ have small effects, and $\rho$ has none. The bars for $K$, $a$, $\gamma$ and $\eta$ vanish in the recovery panel because these parameters do not enter $R_{\mathrm{rec}}$ (Proposition~\ref{prop:sensitivity}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.72\columnwidth]{Figure_4.pdf}
+	\caption{Tornado chart of Table~\ref{tab:sensitivity}: changes from $R_{\mathrm{deg}}=36.0$ and $R_{\mathrm{rec}}=55.0$~mm~yr$^{-1}$. Blue and orange bars are $-10\%$ and $+10\%$; the shared vertical order is sorted by the largest absolute change.}
+	\label{fig:tornado}
+\end{figure}
+
+
+The two parameters of \eqref{eq:R} act on the position of the system relative to the window rather than on the window itself. Table~\ref{tab:kappa} gives the year in which the input first reaches $R_{\mathrm{rec}}$ as $\kappa$ varies; the crossing is monotone in $\kappa$ but not sharply determined, moving from 2008 to 2017 as $\kappa$ falls from 6 to 4, and it does not occur within the record for $\kappa\le3$. This is the honest statement of what the data add: the window is a property of the model, its position on the $W$ axis is a property of the mapping \eqref{eq:R}.
+
+\begin{table}[tbp]
+	\centering
+	\caption{Year in which the input \eqref{eq:R} first reaches $R_{\mathrm{rec}}=55$~mm~yr$^{-1}$, as a function of $\kappa$, with $R_0=28$~mm~yr$^{-1}$.}
+	\label{tab:kappa}
+	\small
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+		\toprule
+		$\kappa$ (mm per $10^8$~m$^3$) & Year reaching $R_{\mathrm{rec}}$ & Interpretation \\
+		\midrule
+		3.0 & none by 2023 & recovery not reproduced by the supply \\
+		3.5 & 2020 & late crossing \\
+		4.0 & 2017 & late crossing \\
+		4.5 & 2014 & after the acceleration \\
+		5.0 & 2012 & baseline \\
+		5.5 & 2010 & before the acceleration \\
+		6.0 & 2008 & early crossing \\
+		7.0 & 2005 & very early crossing \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{The observed record}
+
+Figure~\ref{fig:forcing}a places the record in the $(R,P)$ plane. The input rises from 33.1~mm~yr$^{-1}$ in 2000 to 70.6 in 2020 and 65.1 in 2023, and crosses $R_{\mathrm{rec}}$ between 2011 ($R=54.1$) and 2012 ($R=55.4$). The observed cover lies below the interior branch in 2001--2003 and above it from 2004, so the trajectory crosses the separatrix between 2003 ($R=45.2$, saddle at $P=0.209$, observed $0.169$) and 2004 ($R=47.1$, saddle at $0.169$, observed $0.240$). According to Theorem~\ref{thm:dulac} the model has no other route between the two states, so the crossing of the separatrix is the only mechanism by which the model can pass from the lower to the upper branch.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.92\columnwidth]{Figure_5.pdf}
+	\caption{(a) Effective input \eqref{eq:R} of the reach with the two thresholds \eqref{eq:numbers}; the band is the window. (b) Observed cover \eqref{eq:ndvi} and dryness index of the corridor; the annotation gives the range of the modelled stress.}
+	\label{fig:forcing}
+\end{figure}
+
+Two features of Fig.~\ref{fig:forcing} matter for the mathematics. The dryness index is flat, $0.893\pm0.026$ with no significant trend, while the cover rises by a factor of 2.7: the record therefore moves horizontally in the $(P,T)$ plane, along the direction in which $R$ acts, and not vertically along the stress axis. This is consistent with the structure of \eqref{eq:cover}--\eqref{eq:stress}, in which $R$ enters only through $A$, and it is the empirical reason for that choice. It also means that the record constrains the position of the separatrix, which it crosses, much more than the position of the two bifurcations, which it only brackets.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Relation to existing models}
+
+The mechanism analysed here is the one identified by K\'efi et al.~\cite{Kefi2007} for facilitation-driven arid ecosystems: a persistence barrier that rises with stress generates bistability and organises the transitions between the vegetated and the degraded state. Two differences are worth stating. First, in that model and in the related grazing models \cite{vandeKoppel2002, Rietkerk2002} the barrier is an emergent property of the interaction between the state variables, so its value is obtained by solving the equilibrium conditions numerically; here the barrier is an explicit affine function of the state and of the driver, which is what makes the two ends of the window available in closed form. Second, the two bifurcations here are transcritical rather than folds: each boundary branch changes its stability at its own value of $R$ and keeps its identity, which is why the window is described by two independent scalar equations rather than by the discriminant of a cubic.
+
+The relation to the pattern-forming models \cite{Klausmeier1999, vonHardenberg2001, Rietkerk2002, Dekker2007, Sherratt2005} is that those models place the bistability in the spatial degree of freedom, with wavelengths and fronts as the objects of interest \cite{Siteur2014, Zelnik2013, Bastiaansen2018, Ge2023, Bai2025}. The present system has no spatial structure; what it retains is the part of the mechanism that survives averaging over a corridor, and what it gains is that the thresholds are explicit and their parameter dependence is differentiable.
+
+\subsection{What is structural and what is calibrated}
+
+Corollary~\ref{cor:window} separates the two. Whether a window exists is decided by \eqref{eq:criterion}, which contains neither $A_2$ nor $\rho$; its width is \eqref{eq:width}, which contains $A_2$ but not $\rho$; and its position is $\propto1/A_2$, as Proposition~\ref{prop:sensitivity} states. The record can therefore test the criterion and the width without being able to fix the position, because a monotone greening trajectory fixes only the point at which it crosses the separatrix. This is a structural statement about the model class, not a statement about the quality of the data: no monotone record of a single trajectory can identify two bifurcation values that both lie below the observed input.
+
+\subsection{Limitations}
+
+Four limitations qualify the application. First, the two thresholds are bracketed rather than fitted: the record places $R_{\mathrm{deg}}$ between the inputs of 2000 and 2001 and $R_{\mathrm{rec}}$ between those of 2011 and 2012, and the parameterisation is the member of the family \eqref{eq:width} whose thresholds fall inside those brackets. Second, the mapping \eqref{eq:R} rests on an assumed effective fraction and an assumed area, and Table~\ref{tab:kappa} shows how far the crossing year moves when it is changed. Third, the stress index of a hyper-arid corridor sits near its upper bound, so the model stress is constrained in level but not in trajectory; a night-time land-surface temperature series or a groundwater-depth series would test the stress equation directly. Fourth, the model has no spatial structure and omits the slow variables, such as groundwater depth and soil salinity, that the record reflects \cite{Fatichi2016}; it cannot reproduce the gradual, mosaic-like greening of the record; the phenomenological spatial simulation in Appendix~A of the supplementary material illustrates the pattern-forming behaviour that a spatial extension would have to reproduce, and is not derived from \eqref{eq:cover}--\eqref{eq:stress}.
+
+The falsifiable content of the analysis is the pair of bifurcations. A stand thinned below the interior branch inside the window should fail to recover, while an intact stand at the same input should persist; conversely, recovery at inputs well below $R_{\mathrm{rec}}$, or collapse at inputs well above $R_{\mathrm{deg}}$, would contradict \eqref{eq:numbers} and require the parameterisation to be revised.
+
+\section{Conclusions}
+
+For the planar system \eqref{eq:cover}--\eqref{eq:stress}, in which a cover and a water-stress variable interact through an affine Allee threshold, the two ends of the bistable range are available in closed form. They are the values of the supply at which the threshold crosses the bare and the saturated branch, $R_{\mathrm{rec}}=(A_0+A_1T_0)/A_2$ and $R_{\mathrm{deg}}=(A_0+A_1T_K-K)/A_2$, with $T_0=\sigma_0/\mu$ and $T_K$ the root of a scalar equation; the boundary equilibria exchange stability with the interior branch at transcritical bifurcations, not at folds. The window is non-empty if and only if $K>A_1(T_K-T_0)$ and its width is $[K-A_1(T_K-T_0)]/A_2$. A Dulac function excludes periodic orbits when $\mu>\rho K^2/4+a\gamma K$, so that the two stable states and the saddle exhaust the dynamics and the local bifurcation diagram is the global phase portrait.
+
+The analysis also separates what a monotone record can determine from what it cannot. The existence and the width of the window are structural; its position scales with $1/A_2$ and is only bracketed by a trajectory that crosses the separatrix once. For the lower Tarim River the closed-form values are 36.0 and 55.0~mm~yr$^{-1}$, with a width of 19.0~mm~yr$^{-1}$, and the observed cover crosses the separatrix between 2003 and 2004.
+
+\section*{CRediT authorship contribution statement}
+
+Yingxin Pang: Methodology, Software, Formal analysis, Writing -- original draft, Visualization.
+
+Jianwei Shen: Conceptualization, Supervision, Funding acquisition, Writing -- review \& editing, Methodology.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The model code, the Earth Engine extraction script (MOD13Q1 and MOD11A2, 2000--2023) and all derived tables are openly available at \url{https://github.com/PangYingxin-max/tarim-bistable-vegetation} and archived at \url{https://doi.org/10.5281/zenodo.24191944}. The satellite products are distributed by the NASA LP DAAC (\url{https://doi.org/10.5067/MODIS/MOD13Q1.061}; \url{https://doi.org/10.5067/MODIS/MOD11A2.061}).
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+During the preparation of this work the author(s) used ChatGPT (OpenAI) in order to assist with language polishing and grammatical verification. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication.
+
+\section*{Acknowledgements}
+This work was supported by the National Natural Science Foundation of China (Grant No.~12672073).
+
+\renewcommand{\bibfont}{\fontsize{9.5}{10.2}\selectfont}
+\setlength{\bibsep}{0pt}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{myrefs}
+
+\end{document}

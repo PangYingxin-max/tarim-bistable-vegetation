@@ -1,0 +1,297 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{Scheffer2001}
+M.~Scheffer, S.~R. Carpenter, J.~A. Foley, C.~Folke, B.~Walker, Catastrophic
+  shifts in ecosystems, Nature 413~(6856) (2001) 591--596.
+\newblock \href {https://doi.org/10.1038/35098000}
+  {\path{doi:10.1038/35098000}}.
+
+\bibitem{Rietkerk2004}
+M.~Rietkerk, S.~C. Dekker, P.~C. de~Ruiter, J.~van~de Koppel, Self-organized
+  patchiness and catastrophic shifts in ecosystems, Science 305~(5692) (2004)
+  1926--1929.
+\newblock \href {https://doi.org/10.1126/science.1101867}
+  {\path{doi:10.1126/science.1101867}}.
+
+\bibitem{Klausmeier1999}
+C.~A. Klausmeier, Regular and irregular patterns in semiarid vegetation,
+  Science 284~(5421) (1999) 1826--1828.
+\newblock \href {https://doi.org/10.1126/science.284.5421.1826}
+  {\path{doi:10.1126/science.284.5421.1826}}.
+
+\bibitem{Rietkerk2002}
+M.~Rietkerk, M.~C. Boerlijst, F.~van Langevelde, R.~HilleRisLambers, J.~van~de
+  Koppel, L.~Kumar, H.~H.~T. Prins, A.~M. de~Roos, Self-organization of
+  vegetation in arid ecosystems, Am. Nat. 160~(4) (2002) 524--530.
+\newblock \href {https://doi.org/10.1086/342078} {\path{doi:10.1086/342078}}.
+
+\bibitem{Dekker2007}
+S.~C. DEKKER, M.~RIETKERK, M.~F.~P. BIERKENS, Coupling microscale
+  vegetation--soil water and macroscale vegetation--precipitation feedbacks in
+  semiarid ecosystems, Global Change Biol. 13~(3) (2007) 671--678.
+\newblock \href {https://doi.org/10.1111/j.1365-2486.2007.01327.x}
+  {\path{doi:10.1111/j.1365-2486.2007.01327.x}}.
+
+\bibitem{vonHardenberg2001}
+J.~von Hardenberg, E.~Meron, M.~Shachak, Y.~Zarmi, Diversity of vegetation
+  patterns and desertification, Phys. Rev. Lett. 87~(19) (2001) 198101.
+\newblock \href {https://doi.org/10.1103/PhysRevLett.87.198101}
+  {\path{doi:10.1103/PhysRevLett.87.198101}}.
+
+\bibitem{Siteur2014}
+K.~Siteur, E.~Siero, M.~B. Eppinga, J.~D. Rademacher, A.~Doelman, M.~Rietkerk,
+  Beyond turing: The response of patterned ecosystems to environmental change,
+  Ecol. Complexity 20 (2014) 81--96.
+\newblock \href {https://doi.org/10.1016/j.ecocom.2014.09.002}
+  {\path{doi:10.1016/j.ecocom.2014.09.002}}.
+
+\bibitem{Zelnik2013}
+Y.~R. Zelnik, S.~Kinast, H.~Yizhaq, G.~Bel, E.~Meron, Regime shifts in models
+  of dryland vegetation, Philos. Trans. R. Soc. A 371~(2004) (2013) 20120358.
+\newblock \href {https://doi.org/10.1098/rsta.2012.0358}
+  {\path{doi:10.1098/rsta.2012.0358}}.
+
+\bibitem{Meron2012}
+E.~Meron, Pattern-formation approach to modelling spatially extended
+  ecosystems, Ecol. Modell. 234 (2012) 70--82.
+\newblock \href {https://doi.org/10.1016/j.ecolmodel.2011.05.035}
+  {\path{doi:10.1016/j.ecolmodel.2011.05.035}}.
+
+\bibitem{Bastiaansen2018}
+R.~Bastiaansen, O.~Ja{\"i}bi, V.~Deblauwe, M.~B. Eppinga, K.~Siteur, E.~Siero,
+  S.~Mermoz, A.~Bouvet, A.~Doelman, M.~Rietkerk, Multistability of model and
+  real dryland ecosystems through spatial self-organization, Proc. Natl. Acad.
+  Sci. U.S.A. 115~(44) (2018) 11256--11261.
+\newblock \href {https://doi.org/10.1073/pnas.1804771115}
+  {\path{doi:10.1073/pnas.1804771115}}.
+
+\bibitem{Ge2023}
+Z.~Ge, The hidden order of turing patterns in arid and semi-arid vegetation
+  ecosystems, Proc. Natl. Acad. Sci. U.S.A. 120~(42) (2023) e2306514120.
+\newblock \href {https://doi.org/10.1073/pnas.2306514120}
+  {\path{doi:10.1073/pnas.2306514120}}.
+
+\bibitem{Bai2025}
+H.~Bai, Y.~X. Fan, L.~Li, Pattern dynamics of a vegetation-water model with
+  saturated effect and diffusion feedback, Physica A 673 (2025) 130676.
+\newblock \href {https://doi.org/10.1016/j.physa.2025.130676}
+  {\path{doi:10.1016/j.physa.2025.130676}}.
+
+\bibitem{Kefi2007}
+S.~K{\'e}fi, M.~Rietkerk, M.~van Baalen, M.~Loreau, Local facilitation,
+  bistability and transitions in arid ecosystems, Theor. Popul. Biol. 71~(3)
+  (2007) 367--379.
+\newblock \href {https://doi.org/10.1016/j.tpb.2006.09.003}
+  {\path{doi:10.1016/j.tpb.2006.09.003}}.
+
+\bibitem{vandeKoppel2002}
+J.~van~de Koppel, M.~Rietkerk, F.~van Langevelde, L.~Kumar, C.~A. Klausmeier,
+  J.~M. Fryxell, J.~W. Hearne, J.~van Andel, N.~de~Ridder, A.~Skidmore,
+  L.~Stroosnijder, H.~H.~T. Prins, Spatial heterogeneity and irreversible
+  vegetation change in semiarid grazing systems, Am. Nat. 159~(2) (2002)
+  209--218.
+\newblock \href {https://doi.org/10.1086/324791} {\path{doi:10.1086/324791}}.
+
+\bibitem{Dennis1989}
+B.~Dennis, Allee effects: population growth, critical density, and the chance
+  of extinction, Nat. Resour. Model. 3~(4) (1989) 481--538.
+\newblock \href {https://doi.org/10.1111/j.1939-7445.1989.tb00119.x}
+  {\path{doi:10.1111/j.1939-7445.1989.tb00119.x}}.
+
+\bibitem{Courchamp2008}
+F.~Courchamp, L.~Berec, J.~Gascoigne, Allee Effects in Ecology and
+  Conservation, Oxford University Press, Oxford, 2008.
+\newblock \href {https://doi.org/10.1093/acprof:oso/9780198570301.001.0001}
+  {\path{doi:10.1093/acprof:oso/9780198570301.001.0001}}.
+
+\bibitem{Kuznetsov2004}
+Y.~A. Kuznetsov, Elements of Applied Bifurcation Theory, 3rd Edition, Vol. 112
+  of Applied Mathematical Sciences, Springer, New York, 2004.
+\newblock \href {https://doi.org/10.1007/978-1-4757-3978-7}
+  {\path{doi:10.1007/978-1-4757-3978-7}}.
+
+\bibitem{Perko2001}
+L.~Perko, Differential Equations and Dynamical Systems, 3rd Edition, Vol.~7 of
+  Texts in Applied Mathematics, Springer, New York, 2001.
+\newblock \href {https://doi.org/10.1007/978-1-4613-0003-8}
+  {\path{doi:10.1007/978-1-4613-0003-8}}.
+
+\bibitem{Thevs2008}
+N.~Thevs, S.~Zerbe, J.~Peper, M.~Succow, Vegetation and vegetation dynamics in
+  the tarim river floodplain of continental-arid xinjiang, nw china,
+  Phytocoenologia 38~(1-2) (2008) 65--84.
+\newblock \href {https://doi.org/10.1127/0340-269x/2008/0038-0065}
+  {\path{doi:10.1127/0340-269x/2008/0038-0065}}.
+
+\bibitem{Si2014}
+J.~Si, Q.~Feng, S.~Cao, T.~Yu, C.~Zhao, Water use sources of desert riparian
+  populus euphratica forests, Environ. Monit. Assess. 186~(9) (2014)
+  5469--5477.
+\newblock \href {https://doi.org/10.1007/s10661-014-3796-4}
+  {\path{doi:10.1007/s10661-014-3796-4}}.
+
+\bibitem{Sun2012}
+P.~Sun, Q.~Zhang, X.~Lu, Y.~Bai, Changing properties of low flow of the tarim
+  river basin: Possible causes and implications, Quat. Int. 282 (2012) 78--86.
+\newblock \href {https://doi.org/10.1016/j.quaint.2012.07.013}
+  {\path{doi:10.1016/j.quaint.2012.07.013}}.
+
+\bibitem{Sun2018}
+P.~Sun, Q.~Zhang, R.~Yao, V.~Singh, C.~Song, Low flow regimes of the tarim
+  river basin, china: Probabilistic behavior, causes and implications, Water
+  10~(4) (2018) 470.
+\newblock \href {https://doi.org/10.3390/w10040470}
+  {\path{doi:10.3390/w10040470}}.
+
+\bibitem{TRBA}
+{Tarim River Basin Authority}, Ecological water-conveyance announcements and
+  annual conveyance disclosures of the tarim river basin, compiled from
+  official Authority notices and news releases; in Chinese (2000--2026).
+
+\bibitem{Hao2014}
+X.~Hao, W.~Li, Impacts of ecological water conveyance on groundwater dynamics
+  and vegetation recovery in the lower reaches of the tarim river in northwest
+  china, Environ. Monit. Assess. 186~(11) (2014) 7605--7616.
+\newblock \href {https://doi.org/10.1007/s10661-014-3952-x}
+  {\path{doi:10.1007/s10661-014-3952-x}}.
+
+\bibitem{Han2015}
+M.~Han, C.~Zhao, G.~Feng, M.~Disse, F.~Shi, J.~Li, An eco-hydrological approach
+  to predicting regional vegetation and groundwater response to ecological
+  water conveyance in dryland riparian ecosystems, Quat. Int. 380-381 (2015)
+  224--236.
+\newblock \href {https://doi.org/10.1016/j.quaint.2015.02.032}
+  {\path{doi:10.1016/j.quaint.2015.02.032}}.
+
+\bibitem{Zhao2022}
+X.~Zhao, H.~Xu, P.~Zhang, Changes of lake area, groundwater level and
+  vegetation under the influence of ecological water conveyance---a case study
+  of the tail lake of tarim river in china, Water 14~(7) (2022) 1026.
+\newblock \href {https://doi.org/10.3390/w14071026}
+  {\path{doi:10.3390/w14071026}}.
+
+\bibitem{Bao2017}
+A.~Bao, Y.~Huang, Y.~Ma, H.~Guo, Y.~Wang, Assessing the effect of ewdp on
+  vegetation restoration by remote sensing in the lower reaches of tarim river,
+  Ecol. Indic. 74 (2017) 261--275.
+\newblock \href {https://doi.org/10.1016/j.ecolind.2016.11.007}
+  {\path{doi:10.1016/j.ecolind.2016.11.007}}.
+
+\bibitem{Zhu2022}
+C.~Zhu, Q.~Shen, K.~Zhang, X.~Zhang, J.~Li, Multiscale detection and assessment
+  of vegetation eco-environmental restoration following ecological water
+  compensation in the lower reaches of the tarim river, china, Remote Sens.
+  14~(22) (2022) 5855.
+\newblock \href {https://doi.org/10.3390/rs14225855}
+  {\path{doi:10.3390/rs14225855}}.
+
+\bibitem{Gutman1998}
+G.~Gutman, A.~Ignatov, The derivation of the green vegetation fraction from
+  noaa/avhrr data for use in numerical weather prediction models, Int. J.
+  Remote Sens. 19~(8) (1998) 1533--1543.
+\newblock \href {https://doi.org/10.1080/014311698215333}
+  {\path{doi:10.1080/014311698215333}}.
+
+\bibitem{Carlson1997}
+T.~N. Carlson, D.~A. Ripley, On the relation between {NDVI}, fractional
+  vegetation cover, and leaf area index, Remote Sens. Environ. 62~(3) (1997)
+  241--252.
+\newblock \href {https://doi.org/10.1016/S0034-4257(97)00104-1}
+  {\path{doi:10.1016/S0034-4257(97)00104-1}}.
+
+\bibitem{Sandholt2002}
+I.~Sandholt, K.~Rasmussen, J.~Andersen, A simple interpretation of the surface
+  temperature/vegetation index space for assessment of surface moisture status,
+  Remote Sens. Environ. 79~(2--3) (2002) 213--224.
+\newblock \href {https://doi.org/10.1016/S0034-4257(01)00274-7}
+  {\path{doi:10.1016/S0034-4257(01)00274-7}}.
+
+\bibitem{Wan2004}
+Z.~Wan, Y.~Zhang, Q.~Zhang, Z.~L. Li, Quality assessment and validation of the
+  modis global land surface temperature, Int. J. Remote Sens. 25~(1) (2004)
+  261--274.
+\newblock \href {https://doi.org/10.1080/0143116031000116417}
+  {\path{doi:10.1080/0143116031000116417}}.
+
+\bibitem{Qiao2025}
+X.~Qiao, X.~Yan, L.~Tao, C.~Dong, S.~Ali, A.~Waheed, X.~Hailiang,
+  Size-asymmetric and spatially structured competition shapes populus
+  euphratica stands in the lower tarim river riparian zone, Ecol. Indic. 181
+  (2025) 114465.
+\newblock \href {https://doi.org/10.1016/j.ecolind.2025.114465}
+  {\path{doi:10.1016/j.ecolind.2025.114465}}.
+
+\bibitem{Fu2015}
+B.~Fu, I.~Burgher, Riparian vegetation ndvi dynamics and its relationship with
+  climate, surface water and groundwater, J. Arid Environ. 113 (2015) 59--68.
+\newblock \href {https://doi.org/10.1016/j.jaridenv.2014.09.010}
+  {\path{doi:10.1016/j.jaridenv.2014.09.010}}.
+
+\bibitem{Si2015}
+J.~Si, Q.~Feng, T.~Yu, C.~Zhao, Nighttime sap flow and its driving forces for
+  populus euphratica in a desert riparian forest, northwest china, J. Arid Land
+  7~(5) (2015) 665--674.
+\newblock \href {https://doi.org/10.1007/s40333-015-0009-0}
+  {\path{doi:10.1007/s40333-015-0009-0}}.
+
+\bibitem{Li2016}
+W.~Li, J.~Si, T.~Yu, X.~Li, Response of populus euphratica oliv. sap flow to
+  environmental variables for a desert riparian forest in the heihe river
+  basin, northwest china, J. Arid Land 8~(4) (2016) 591--603.
+\newblock \href {https://doi.org/10.1007/s40333-016-0045-4}
+  {\path{doi:10.1007/s40333-016-0045-4}}.
+
+\bibitem{Li2010}
+W.~Li, X.~Hao, Y.~Chen, L.~Zhang, X.~Ma, H.~Zhou, Response of groundwater
+  chemical characteristics to ecological water conveyance in the lower reaches
+  of the tarim river, xinjiang, china, Hydrol. Process. 24~(2) (2010) 187--195.
+\newblock \href {https://doi.org/10.1002/hyp.7430}
+  {\path{doi:10.1002/hyp.7430}}.
+
+\bibitem{Chen2015}
+Y.~Chen, W.~Li, C.~Xu, Z.~Ye, Y.~Chen, Desert riparian vegetation and
+  groundwater in the lower reaches of the tarim river basin, Environ. Earth
+  Sci. 73~(2) (2015) 547--558.
+\newblock \href {https://doi.org/10.1007/s12665-013-3002-y}
+  {\path{doi:10.1007/s12665-013-3002-y}}.
+
+\bibitem{Sun2011}
+Z.~Sun, N.~B. Chang, C.~Opp, T.~Hennig, Evaluation of ecological restoration
+  through vegetation patterns in the lower tarim river, china with modis ndvi
+  data, Ecol. Inf. 6~(2) (2011) 156--163.
+\newblock \href {https://doi.org/10.1016/j.ecoinf.2010.10.002}
+  {\path{doi:10.1016/j.ecoinf.2010.10.002}}.
+
+\bibitem{Dhooge2003}
+A.~Dhooge, W.~Govaerts, Y.~A. Kuznetsov, {MATCONT}: a {MATLAB} package for
+  numerical bifurcation analysis of {ODEs}, ACM Trans. Math. Softw. 29~(2)
+  (2003) 141--164.
+\newblock \href {https://doi.org/10.1145/779359.779362}
+  {\path{doi:10.1145/779359.779362}}.
+
+\bibitem{Zhandong2009}
+S.~Zhandong, C.~Opp, W.~Run, Vegetation response to ecological water diversion
+  in the lower tarim river, xinjiang, china, Basic Appl. Dryland Res. 3~(1)
+  (2009) 1--16.
+\newblock \href {https://doi.org/10.1127/badr/3/2009/1}
+  {\path{doi:10.1127/badr/3/2009/1}}.
+
+\bibitem{Sherratt2005}
+J.~A. Sherratt, An analysis of vegetation stripe formation in semi-arid
+  landscapes, J. Math. Biol. 51~(2) (2005) 183--197.
+\newblock \href {https://doi.org/10.1007/s00285-005-0319-5}
+  {\path{doi:10.1007/s00285-005-0319-5}}.
+
+\bibitem{Fatichi2016}
+S.~Fatichi, C.~Pappas, V.~Y. Ivanov, Modeling plant--water interactions: an
+  ecohydrological overview from the cell to the global scale, WIREs Water 3~(3)
+  (2016) 327--368.
+\newblock \href {https://doi.org/10.1002/wat2.1125}
+  {\path{doi:10.1002/wat2.1125}}.
+
+\end{thebibliography}

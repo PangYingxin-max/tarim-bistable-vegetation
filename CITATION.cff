@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the manuscript and this archived release."
 type: software
-title: "Bistable vegetation-water model of the lower Tarim River"
+title: "Closed-form bistability thresholds in a planar vegetation-water model"
 abstract: >-
-  Two-state vegetation-water model with an Allee threshold that depends on
-  water stress and effective water supply, together with the MODIS-derived
-  corridor tables for the lower Tarim River (2000-2023) and the scripts that
-  reproduce every number and figure in the manuscript.
+  Closed-form thresholds, transcritical bifurcations, a Dulac exclusion of
+  periodic orbits and a continuation-free algorithm for a planar
+  vegetation-water model, together with the lower Tarim River data, derived
+  tables, figures and analysis code.
 authors:
   - family-names: Pang
     given-names: Yingxin
@@ -18,12 +18,12 @@ year: 2026
 license: MIT
 repository-code: "https://github.com/PangYingxin-max/tarim-bistable-vegetation"
 doi: "10.5281/zenodo.24191944"
-version: "某个版本.0"
+version: "2.0.0"
 keywords:
   - bistability
-  - hysteresis
-  - saddle-node bifurcation
+  - transcritical bifurcation
   - Allee threshold
-  - Populus euphratica
+  - Dulac criterion
+  - sensitivity analysis
+  - vegetation-water model
   - Tarim River
-  - ecological modelling
